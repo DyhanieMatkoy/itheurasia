@@ -1,0 +1,73 @@
+---
+title: ITHEurasia · Обработка заявки
+config:
+  theme: base
+  flowchart:
+    nodeSpacing: 30
+    rankSpacing: 32
+    wrappingWidth: 205
+  themeVariables:
+    fontFamily: 'Segoe UI, Arial, sans-serif'
+    fontSize: '16px'
+    primaryColor: '#f4f4ed'
+    primaryTextColor: '#17241d'
+    primaryBorderColor: '#7c9285'
+    lineColor: '#46695c'
+    tertiaryColor: '#e5eee7'
+---
+flowchart TB
+    subgraph visitor["Участник пилота"]
+        direction TB
+        Open["Открывает карточку из каталога"]
+        Fill["Вводит имя, контакт и код приглашения.<br/>Отмечает согласие"]
+        Receipt["Получает номер заявки"]
+        Fix["Исправляет поля или повторяет позже"]
+        Open --> Fill
+    end
+    subgraph platform["Сайт и SQLite"]
+        direction TB
+        Check{"Поля, согласие<br/>и приглашение в порядке?"}
+        Duplicate{"Такая отправка<br/>уже сохранена?"}
+        Available{"Проект доступен<br/>и лимит не исчерпан?"}
+        Store["Сохраняет заявку со статусом «Новая»<br/>и ставит уведомление в очередь"]
+        Keep["Возвращает прежний номер заявки"]
+        Check -->|Да| Duplicate
+        Duplicate -->|Данные совпадают| Keep
+        Duplicate -->|Новая отправка| Available
+        Available -->|Да| Store
+    end
+    subgraph mail["Почтовые уведомления"]
+        direction TB
+        Enabled{"SMTP настроен?"}
+        Send["Отправляет номер и ссылку на кабинет"]
+        Result{"SMTP принял письмо?"}
+        Retry["Повторяет с задержкой<br/>при временном сбое"]
+        Failed["Помечает ошибку для оператора.<br/>Доступен ручной повтор"]
+        Pending["Уведомление остаётся в очереди"]
+        Sent["Сохраняет статус «SMTP принял»"]
+        Enabled -->|Да| Send --> Result
+        Enabled -->|Нет| Pending
+        Result -->|Да| Sent
+        Result -->|Временный сбой и есть попытки| Retry --> Send
+        Result -->|Постоянный сбой или исчерпаны попытки| Failed
+    end
+    subgraph operator["Оператор"]
+        direction TB
+        Queue["Открывает очередь и читает заявку"]
+        Call["Связывается с участником<br/>по указанному контакту"]
+        Close["Отмечает заявку обработанной"]
+        Delete["При необходимости удаляет<br/>обработанную заявку"]
+        Queue --> Call --> Close -.-> Delete
+    end
+    Fill --> Check
+    Check -->|Ошибка| Fix
+    Available -->|Нет| Fix
+    Duplicate -->|Тот же ключ, другие данные| Fix
+    Keep --> Receipt
+    Store --> Receipt
+    Store --> Queue
+    Store -.->|Асинхронно| Enabled
+    classDef success fill:#dfeeed,stroke:#43796f,color:#17241d
+    classDef issue fill:#fff3dc,stroke:#9b783e,color:#39290d
+    class Store,Receipt,Close,Sent success
+    class Fix,Failed issue

@@ -1,0 +1,28 @@
+services:
+  app:
+    build: .
+    image: itheurasia-site:pilot
+    container_name: itheurasia-site
+    restart: unless-stopped
+    env_file: .env
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    volumes:
+      - pilot-data:/app/data
+    networks:
+      - proxy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  pilot-data:
+    name: itheurasia-pilot-data
+
+networks:
+  proxy:
+    external: true
+    name: deploy_default

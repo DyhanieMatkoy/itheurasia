@@ -1,0 +1,51 @@
+# Dependencies and generated builds
+**/node_modules/
+**/.next/
+**/out/
+**/build/
+**/coverage/
+**/*.tsbuildinfo
+**/next-env.d.ts
+
+# Local configuration, credentials and keys
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+/src/secrets/
+*.pem
+*.key
+*.dpapi
+
+# Databases and local runtime data
+/src/data/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-wal
+*.db-shm
+
+# Generated releases, local runtimes and archives
+/src/.tui-cmd/
+/src/local-runtime/
+/archives/
+*.tar.gz
+*.zip
+*.log
+*.pid
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Alternate Next.js build directories
+**/.next-*/
+
+# Python local environments
+**/.venv/
+**/.deps/
+**/__pycache__/

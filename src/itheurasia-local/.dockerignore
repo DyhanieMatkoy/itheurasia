@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+.gitignore
+.env*
+!.env.production.example
+AGENTS.md
+README.md
+.zcode-site
+download
+scripts
+data

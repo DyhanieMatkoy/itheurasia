@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import {calculatePrice, overlaps} from "./itheurasia-demo/lib/demo-pricing.mjs";
+const rule=(scope,target,kopecks,from="2026-01-01",to="2026-12-31")=>({scope,target,kopecks,from,to,active:true});
+const lot=rule("lot","lot1",90000), section=rule("section","construction",70000), catalog=rule("catalog","*",50000);
+assert.equal(calculatePrice([lot,section,catalog],"lot1","construction","2026-06-01"),catalog);
+assert.equal(calculatePrice([lot,section],"lot1","construction","2026-06-01"),section);
+assert.equal(calculatePrice([lot],"lot1","construction","2026-06-01"),lot);
+assert.equal(calculatePrice([lot],"lot2","construction","2026-06-01"),null);
+assert.equal(calculatePrice([catalog],"lot1","construction","2027-01-01"),null);
+assert.equal(calculatePrice([{...catalog,active:false},lot],"lot1","construction","2026-06-01"),lot);
+assert.equal(overlaps(catalog,rule("catalog","*",1,"2026-12-31","2027-01-01")),true);
+assert.equal(overlaps(catalog,rule("catalog","*",1,"2027-01-01","")),false);
+assert.throws(()=>calculatePrice([catalog,{...catalog}],"lot1","construction","2026-06-01"),/overlap/);
+console.log("Pricing priority, periods, conflicts, disabled rules and missing price passed");

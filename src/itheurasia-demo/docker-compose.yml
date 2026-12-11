@@ -1,0 +1,63 @@
+# Eurasia Marketplace — production deployment
+# Usage:
+#   1. Put your domain into .env (EURASIA_DOMAIN) and SSL certs into ./certs/
+#   2. docker compose build
+#   3. docker compose up -d
+#   4. nginx is exposed on 80 and 443; the Next.js app is internal only.
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: eurasia-app
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET:-change-me-please-32chars}
+      # add real Google OAuth credentials here before launch
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET:-}
+    expose:
+      - "3000"
+    networks:
+      - eurasia-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: eurasia-nginx
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./certs:/etc/nginx/certs:ro
+      - ./nginx-logs:/var/log/nginx
+    networks:
+      - eurasia-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+networks:
+  eurasia-net:
+    driver: bridge

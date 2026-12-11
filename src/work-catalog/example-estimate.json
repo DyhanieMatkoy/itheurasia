@@ -1,0 +1,28 @@
+{
+  "kind": "estimate",
+  "number": "LOCAL-01",
+  "date": "2026-12-11",
+  "title": "Отделка помещений",
+  "lines": [
+    {
+      "line_number": 1,
+      "source_work_id": "example-finishing",
+      "name": "Штукатурка стен",
+      "work_type": "finishing",
+      "city": "Казань",
+      "unit": "м²",
+      "quantity": "120.000",
+      "price": "850.00",
+      "labor_rate": "0.450",
+      "specifications": [
+        {
+          "component_type": "Material",
+          "component_name": "Штукатурная смесь",
+          "unit_name": "кг",
+          "consumption_rate": "8.500",
+          "unit_price": "25.00"
+        }
+      ]
+    }
+  ]
+}
