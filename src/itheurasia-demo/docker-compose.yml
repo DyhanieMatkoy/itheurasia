@@ -16,7 +16,8 @@ services:
       - NODE_ENV=production
       - PORT=3000
       - HOSTNAME=0.0.0.0
-      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET:-change-me-please-32chars}
+      - ITHEURASIA_GOOGLE_ENABLED=${ITHEURASIA_GOOGLE_ENABLED:-0}
+      - ITHEURASIA_PUBLIC_URL=${ITHEURASIA_PUBLIC_URL:-}
       # add real Google OAuth credentials here before launch
       - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
       - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET:-}

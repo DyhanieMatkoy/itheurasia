@@ -1,4 +1,5 @@
 "use client";
+import { useIndustries } from "@/lib/industries";
 import { DemoAccess } from "@/components/demo-access";
 import { Familiarization } from "@/components/demo-familiarization";
 import { useTranslations, useLocale } from "next-intl";
@@ -12,7 +13,7 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs } from "@/components/ui/tabs";
 import { Input, Label } from "@/components/ui/input";
 import { IndustryIcon } from "@/components/ui/industry-icon";
-import { industryColor, stageLabel } from "@/lib/data";
+import { stageLabel } from "@/lib/data";
 import { useAuth } from "@/lib/auth";
 import { useDemoDeals, submitDemoDeal } from "@/lib/demo-deals";
 import { useServerCatalog } from "@/lib/demo-monetization";
@@ -35,6 +36,7 @@ import {
 export default function ProjectDetailPage() { return <DemoAccess><ProjectDetailContent /></DemoAccess>; }
 function ProjectDetailContent() {
   const t = useTranslations();
+  const { industryLabel } = useIndustries();
   const locale = useLocale();
   const params = useParams<{ id: string }>();
   const catalog = useServerCatalog(params.id);
@@ -86,7 +88,7 @@ function ProjectDetailContent() {
             <div className="flex flex-wrap items-center gap-2 mb-2">
               <Badge tone={project.industry as any}>
                 <IndustryIcon industry={project.industry} size={11} />
-                {t(`industries.${project.industry}`)}
+                {industryLabel(project.industry)}
               </Badge>
               <Badge tone="default">{stageLabel(project.stage, locale)}</Badge>
               <Badge tone="default">

@@ -1,4 +1,5 @@
 "use client";
+import { useIndustries } from "@/lib/industries";
 import { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -26,6 +27,7 @@ import { ProjectStatus } from "@/lib/types";
 
 export default function FounderProjects() {
   const t = useTranslations();
+  const { industryLabel } = useIndustries();
   const locale = useLocale();
   const { user } = useAuth();
   const [search, setSearch] = useState("");
@@ -134,7 +136,7 @@ export default function FounderProjects() {
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <Badge tone={p.industry as any}>
                       <IndustryIcon industry={p.industry} size={10} />
-                      {t(`industries.${p.industry}`)}
+                      {industryLabel(p.industry)}
                     </Badge>
                     <Badge tone={statusTone[p.status]}>
                       {t(`founder.projects.status${p.status.charAt(0).toUpperCase()}${p.status.slice(1)}`)}

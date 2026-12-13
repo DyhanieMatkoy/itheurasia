@@ -1,4 +1,5 @@
 "use client";
+import { useIndustries } from "@/lib/industries";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useAuth } from "@/lib/auth";
@@ -9,11 +10,11 @@ import {
   type Rule,
   useServerCatalog,
 } from "@/lib/demo-monetization";
-import { INDUSTRIES } from "@/lib/data";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 const style = "block w-full p-2 rounded bg-bg-2 border border-border-strong";
 export function DemoPriceRules() {
+  const { activeIndustries, industryLabel, error: industryError, loading: industryLoading } = useIndustries();
   const m = useTranslations("demoMonetization");
   const { user } = useAuth();
   const t = useTranslations();
@@ -58,7 +59,7 @@ export function DemoPriceRules() {
     <Card className="p-5 space-y-4">
       <h2 className="font-medium">{m("m019")}</h2>
       <p className="text-xs text-fg-muted">{m("m020")}</p>
-      {(data.error || catalog.error) && <p role="alert">{m("monetizationLoadError")}</p>}
+      {(data.error || catalog.error || industryError) && <p role="alert">{m("monetizationLoadError")}</p>}
       <form onSubmit={save} className="grid sm:grid-cols-2 gap-3">
         <label>
           {m("m021")}
@@ -88,9 +89,9 @@ export function DemoPriceRules() {
             >
               <option value="">{m("m026")}</option>
               {scope === "section"
-                ? INDUSTRIES.map((i) => (
+                ? activeIndustries.map((i) => (
                     <option key={i.id} value={i.id}>
-                      {t(`industries.${i.id}`)}
+                      {industryLabel(i.id)}
                     </option>
                   ))
                 : projects.map((project) => (
@@ -134,7 +135,7 @@ export function DemoPriceRules() {
           />
         </label>
         <div>
-          <Button type="submit" disabled={busy}>
+          <Button type="submit" disabled={busy || (scope === "section" && industryLoading)}>
             {m("m030")}
           </Button>
         </div>
@@ -147,7 +148,7 @@ export function DemoPriceRules() {
             className="border border-white/10 rounded p-3 text-sm"
           >
             <p>
-              #{r.version} · {m(r.scope === "catalog" ? "m022" : r.scope === "section" ? "m023" : "m024")} / {r.target} ·{" "}
+              #{r.version} · {m(r.scope === "catalog" ? "m022" : r.scope === "section" ? "m023" : "m024")} / {r.scope === "section" ? industryLabel(r.target) : r.target} ·{" "}
               {(r.kopecks / 100).toFixed(2)} ₽ · {r.from} — {r.to || m("m034")}
             </p>
             <p className="text-xs text-fg-muted">

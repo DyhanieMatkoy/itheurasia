@@ -93,6 +93,20 @@
     "footerRights": "版权所有"
   },
   "auth": {
+    "googleSignOutFirst": "Sign out of your current account first.",
+    "googleProfileInvalid": "Your Google name or email does not meet the registration rules. Register with email first, then connect Google.",
+    "googleEmailUnsupported": "Register with email and verify it first, then connect Google.",
+    "googleRegistrationRequired": "No account exists yet. Open registration, choose your role and sign up with Google.",
+    "googleAccountConflict": "This Google identity or your account is already connected to another account.",
+    "googleEmailMismatch": "Your Google email does not match your account email.",
+    "googleLinkRequired": "Sign in to your existing account with email and password, then choose Connect Google. Complete email verification first for a pending registration.",
+    "googleCancelled": "Google sign-in was cancelled.",
+    "googleFailed": "Google sign-in could not be verified. Please try again.",
+    "googleUnavailable": "Google sign-in is not configured yet. Use email and password.",
+    "googleLinkHelp": "Connect after signing in to your account. Your Google email must match your account email.",
+    "googleHelp": "Google verifies your identity. For a new account, open registration and choose your role.",
+    "googleLink": "Connect Google to my account",
+    "googleRegister": "Sign up with Google",
     "protectedLoginHelp": "请选择测试角色。运营人员使用电子邮件和单独的密码登录。",
     "demoLoginHelp": "点击选择测试角色，或用下方的测试邮箱和密码 EurasiaDemo2026 登录。",
     "demoStorageError": "无法连接服务器或保存数据。",
@@ -101,7 +115,7 @@
     "loginSubtitle": "输入您注册时使用的凭证",
     "registerTitle": "创建账户",
     "registerSubtitle": "选择角色并填写信息",
-    "google": "使用 Google 登录",
+    "google": "Sign in with Google",
     "or": "或",
     "email": "邮箱",
     "emailPlaceholder": "you@example.com",
@@ -131,7 +145,6 @@
     "invalidCode": "验证码错误",
     "accountExists": "该邮箱已存在账户",
     "registerSuccess": "账户已创建。请确认邮箱。",
-    "googleMockNote": "本原型不接入真实 Google OAuth",
     "invalidEmail": "邮箱格式不正确",
     "blockedEmailDomain": "禁止使用一次性邮箱域名。请使用企业或个人邮箱",
     "roleEmailNotAllowed": "禁止使用角色地址(info@、admin@、support@ 等)。请提供个人邮箱",
@@ -562,5 +575,23 @@
       "structural": "General construction",
       "other": "Other works"
     }
+  },
+  "industryManagement": {
+    "add": "添加行业",
+    "edit": "编辑",
+    "archive": "归档",
+    "restore": "恢复",
+    "archived": "已归档",
+    "archivePrompt": "要归档“{name}”吗？关联的项目和规则将保留。",
+    "saved": "更改已保存",
+    "invalid": "请检查行业编号及名称。",
+    "duplicate": "此编号已被使用。",
+    "conflict": "此记录已更新，请重新打开。",
+    "unavailable": "行业目录暂不可用。",
+    "retry": "重试",
+    "loading": "正在加载行业…",
+    "noIndustries": "没有可用行业。",
+    "status": "项目状态",
+    "deleted": "已删除"
   }
 }

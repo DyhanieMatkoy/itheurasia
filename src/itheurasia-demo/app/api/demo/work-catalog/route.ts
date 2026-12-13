@@ -1,5 +1,8 @@
 import { z } from "zod";
-import { demoDb, readDemoJson, requireSameOrigin, sessionUser } from "@/lib/server-demo-db";
+import { readDemoJson, requireSameOrigin, sessionUser } from "@/lib/server-demo-db";
+
+import { projectCatalog } from "@/lib/project-catalog-server";
+import type { Project } from "@/lib/types";
 
 export const runtime = "nodejs";
 
@@ -20,9 +23,9 @@ const actions = z.discriminatedUnion("action", [
   z.object({action:z.literal("status"), projectId:identifier, workId:z.uuid(), closed:z.boolean()}),
 ]);
 
-function ownsProject(projectId: string, userId: string) {
-  return !!demoDb().prepare("SELECT 1 FROM demo_projects WHERE id=? AND founder_id=? AND deleted_at IS NULL")
-    .get(projectId, userId);
+async function ownsProject(projectId: string, userId: string) {
+  const result = await projectCatalog("/projects?id=" + encodeURIComponent(projectId), "GET", userId);
+  return result.status === 200;
 }
 
 export async function GET(request: Request) {
@@ -32,7 +35,7 @@ export async function GET(request: Request) {
     const params = new URL(request.url).searchParams;
     if (params.has("projectId")) {
       const id = identifier.safeParse(params.get("projectId"));
-      if (!id.success || user.role !== "founder" || !ownsProject(id.data, user.id)) {
+      if (!id.success || user.role !== "founder" || !await ownsProject(id.data, user.id)) {
         return Response.json({error:"notFound"},{status:404});
       }
       const result = await service(`/v1/projects/${id.data}/documents`);
@@ -42,9 +45,8 @@ export async function GET(request: Request) {
     const filters = z.object({city:z.string().max(120),workType:z.union([workType,z.literal("")])})
       .safeParse({city:params.get("city") || "",workType:params.get("workType") || ""});
     if (!filters.success) return Response.json({error:"invalid"},{status:400});
-    const rows = demoDb().prepare(`SELECT id,json_extract(project_json,'$.name') AS name
-      FROM demo_projects WHERE status='active' AND deleted_at IS NULL`).all();
-    const names = new Map(rows.map(row => [String(row.id),String(row.name)]));
+    const catalogue = await projectCatalog("/published");
+    const names = new Map((catalogue.data.projects as Project[]).map(project => [project.id, project.name]));
     const result = await service("/v1/search","POST", {project_ids:[...names.keys()],
       city:filters.data.city || null,work_type:filters.data.workType || null});
     if (result.status !== 200) return Response.json({error:"unavailable"},{status:503});
@@ -64,7 +66,7 @@ export async function POST(request: Request) {
     const action = actions.safeParse(await readDemoJson(request,256_000));
     if (!action.success) return Response.json({error:"invalid"},{status:400});
     const value = action.data;
-    if (!ownsProject(value.projectId,user.id)) return Response.json({error:"notFound"},{status:404});
+    if (!await ownsProject(value.projectId,user.id)) return Response.json({error:"notFound"},{status:404});
     const projectPath = `/v1/projects/${value.projectId}`;
     const result = value.action === "attach"
       ? await service(`${projectPath}/documents`,"POST",value.document)

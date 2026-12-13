@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { authenticate, cancelPending, cookieHeader, demoDb, enroll, isProtectedDemo, loginPreset, mailEnabled, operatorRestricted, resendVerification, pendingCookie, pendingEmail, readDemoJson, requireSameOrigin, revokeSession, sessionCookie, sessionUser, verify } from "@/lib/server-demo-db";
 import { validateRegistration } from "@/lib/validation";
+import { googleAvailable } from "@/lib/google-oauth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,7 +13,7 @@ function result(body: object, status = 200, cookies: string[] = []) {
 export function GET(request: Request) {
   try {
     if (isProtectedDemo()) demoDb();
-    return result({ user: sessionUser(request), pendingEmail: pendingEmail(request), protectedDemo: operatorRestricted(), emailVerification: mailEnabled() });
+    return result({ user: sessionUser(request), pendingEmail: pendingEmail(request), protectedDemo: operatorRestricted(), emailVerification: mailEnabled(), googleEnabled: googleAvailable() });
   }
   catch { return result({error:"unavailable"},503); }
 }

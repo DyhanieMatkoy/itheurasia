@@ -93,6 +93,20 @@
     "footerRights": "Barcha huquqlar himoyalangan"
   },
   "auth": {
+    "googleSignOutFirst": "Sign out of your current account first.",
+    "googleProfileInvalid": "Your Google name or email does not meet the registration rules. Register with email first, then connect Google.",
+    "googleEmailUnsupported": "Register with email and verify it first, then connect Google.",
+    "googleRegistrationRequired": "No account exists yet. Open registration, choose your role and sign up with Google.",
+    "googleAccountConflict": "This Google identity or your account is already connected to another account.",
+    "googleEmailMismatch": "Your Google email does not match your account email.",
+    "googleLinkRequired": "Sign in to your existing account with email and password, then choose Connect Google. Complete email verification first for a pending registration.",
+    "googleCancelled": "Google sign-in was cancelled.",
+    "googleFailed": "Google sign-in could not be verified. Please try again.",
+    "googleUnavailable": "Google sign-in is not configured yet. Use email and password.",
+    "googleLinkHelp": "Connect after signing in to your account. Your Google email must match your account email.",
+    "googleHelp": "Google verifies your identity. For a new account, open registration and choose your role.",
+    "googleLink": "Connect Google to my account",
+    "googleRegister": "Sign up with Google",
     "protectedLoginHelp": "Sinov rolini tanlang. Operator o'z manzili va alohida parol yordamida tizimga kiradi.",
     "demoLoginHelp": "Bir marta bosish orqali rolni tanlang yoki quyidagi test manzillari uchun EurasiaDemo2026 parolidan foydalaning.",
     "demoStorageError": "Server bilan bog‘lanib bo‘lmadi yoki ma’lumotlarni saqlab bo‘lmadi.",
@@ -101,7 +115,7 @@
     "loginSubtitle": "Ro'yxatdan o'tish paytida ko'rsatilgan ma'lumotlarni kiriting",
     "registerTitle": "Hisob yaratish",
     "registerSubtitle": "Rolni tanlang va tafsilotlarni to'ldiring",
-    "google": "Google bilan tizimga kiring",
+    "google": "Sign in with Google",
     "or": "yoki",
     "email": "Elektron pochta",
     "emailPlaceholder": "you@example.com",
@@ -131,7 +145,6 @@
     "invalidCode": "Tasdiqlash kodi yaroqsiz",
     "accountExists": "Xuddi shu elektron pochtaga ega hisob allaqachon mavjud",
     "registerSuccess": "Hisob yaratildi. Elektron pochtangizni tasdiqlang.",
-    "googleMockNote": "Tartibda - haqiqiy Google OAuthsiz tizimga kiring",
     "invalidEmail": "Noto'g'ri elektron pochta",
     "blockedEmailDomain": "Bir martalik domen bilan elektron pochta xabarlari yuborish taqiqlanadi. Korporativ yoki shaxsiy elektron pochtadan foydalaning",
     "roleEmailNotAllowed": "Rol manzili (info@, admin@, support@ va boshqalar) bilan roʻyxatdan oʻtish taqiqlanadi. Shaxsiy elektron pochtangizni kiriting",
@@ -562,5 +575,23 @@
       "structural": "General construction",
       "other": "Other works"
     }
+  },
+  "industryManagement": {
+    "add": "Soha qo‘shish",
+    "edit": "Tahrirlash",
+    "archive": "Arxivlash",
+    "restore": "Tiklash",
+    "archived": "Arxivlangan",
+    "archivePrompt": "“{name}” sohasini arxivlash kerakmi? Bog‘langan loyihalar va qoidalar saqlanadi.",
+    "saved": "O‘zgarishlar saqlandi",
+    "invalid": "Soha identifikatori va nomlarini tekshiring.",
+    "duplicate": "Bu identifikator band.",
+    "conflict": "Yozuv o‘zgargan. Uni qayta oching.",
+    "unavailable": "Sohalar ma’lumotnomasi mavjud emas.",
+    "retry": "Qayta urinish",
+    "loading": "Sohalar yuklanmoqda…",
+    "noIndustries": "Mavjud sohalar yo‘q.",
+    "status": "Loyiha holati",
+    "deleted": "O‘chirilgan"
   }
 }

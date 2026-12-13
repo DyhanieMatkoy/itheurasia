@@ -1,5 +1,5 @@
 "use client";
-import * as React from "react";
+import { useIndustries } from "@/lib/industries";
 import {
   Palette,
   ShoppingCart,
@@ -10,20 +10,13 @@ import {
   Newspaper,
   Plane,
   Landmark,
+  FolderKanban,
   type LucideIcon,
 } from "lucide-react";
 import { Industry } from "@/lib/types";
 
-const MAP: Record<Industry, LucideIcon> = {
-  culture: Palette,
-  trade: ShoppingCart,
-  construction: Building2,
-  education: GraduationCap,
-  international: Globe2,
-  it: Cpu,
-  journalism: Newspaper,
-  tourism: Plane,
-  banking: Landmark,
+const MAP: Record<string, LucideIcon> = {
+  Palette, ShoppingCart, Building2, GraduationCap, Globe2, Cpu, Newspaper, Plane, Landmark, FolderKanban,
 };
 
 export function IndustryIcon({
@@ -35,6 +28,7 @@ export function IndustryIcon({
   className?: string;
   size?: number;
 }) {
-  const Ic = MAP[industry];
-  return <Ic className={className} size={size} />;
+  const { industryIcon, industryColor } = useIndustries();
+  const Ic = MAP[industryIcon(industry)] ?? FolderKanban;
+  return <Ic style={{color:industryColor(industry)}} className={className} size={size} />;
 }

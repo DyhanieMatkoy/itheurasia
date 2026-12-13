@@ -93,6 +93,20 @@
     "footerRights": "All rights reserved"
   },
   "auth": {
+    "googleSignOutFirst": "Sign out of your current account first.",
+    "googleProfileInvalid": "Your Google name or email does not meet the registration rules. Register with email first, then connect Google.",
+    "googleEmailUnsupported": "Register with email and verify it first, then connect Google.",
+    "googleRegistrationRequired": "No account exists yet. Open registration, choose your role and sign up with Google.",
+    "googleAccountConflict": "This Google identity or your account is already connected to another account.",
+    "googleEmailMismatch": "Your Google email does not match your account email.",
+    "googleLinkRequired": "Sign in to your existing account with email and password, then choose Connect Google. Complete email verification first for a pending registration.",
+    "googleCancelled": "Google sign-in was cancelled.",
+    "googleFailed": "Google sign-in could not be verified. Please try again.",
+    "googleUnavailable": "Google sign-in is not configured yet. Use email and password.",
+    "googleLinkHelp": "Connect after signing in to your account. Your Google email must match your account email.",
+    "googleHelp": "Google verifies your identity. For a new account, open registration and choose your role.",
+    "googleLink": "Connect Google to my account",
+    "googleRegister": "Sign up with Google",
     "protectedLoginHelp": "Choose a test role. Operators sign in with their email and a separate password.",
     "demoLoginHelp": "Select a role in one click or use EurasiaDemo2026 with one of the test emails below.",
     "demoStorageError": "Could not contact the server or save the data.",
@@ -131,7 +145,6 @@
     "invalidCode": "Invalid verification code",
     "accountExists": "Account with this email already exists",
     "registerSuccess": "Account created. Confirm your email.",
-    "googleMockNote": "In this mockup — no real Google OAuth",
     "invalidEmail": "Invalid email",
     "blockedEmailDomain": "Disposable email domains are not allowed. Use a corporate or personal email",
     "roleEmailNotAllowed": "Role-based addresses (info@, admin@, support@, etc.) are not allowed. Provide a personal email",
@@ -562,5 +575,23 @@
       "structural": "General construction",
       "other": "Other works"
     }
+  },
+  "industryManagement": {
+    "add": "Add industry",
+    "edit": "Edit",
+    "archive": "Archive",
+    "restore": "Restore",
+    "archived": "Archived",
+    "archivePrompt": "Archive “{name}”? Linked projects and rules will be kept.",
+    "saved": "Changes saved",
+    "invalid": "Check the industry ID and names.",
+    "duplicate": "This ID is already in use.",
+    "conflict": "This entry has changed. Open it again.",
+    "unavailable": "The industry directory is unavailable.",
+    "retry": "Retry",
+    "loading": "Loading industries…",
+    "noIndustries": "No industries available.",
+    "status": "Project status",
+    "deleted": "Deleted"
   }
 }

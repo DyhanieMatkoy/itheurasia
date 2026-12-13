@@ -1,3 +1,4 @@
+import { startTestProjectCatalog } from "./test-project-catalog-server.mjs";
 import assert from "node:assert/strict";
 import {randomUUID} from "node:crypto";
 import {spawn} from "node:child_process";
@@ -12,7 +13,7 @@ const src=dirname(fileURLToPath(import.meta.url));
 const standalone=process.env.ITHEURASIA_TEST_STANDALONE||join(src,"itheurasia-demo/.next/standalone");
 const dir=resolve(process.env.ITHEURASIA_MONETIZATION_TEST_DIR||join(src,".tui-cmd","monetization-tests",randomUUID()));mkdirSync(dir,{recursive:true});
 const dbPath=join(dir,"demo.sqlite"),origin="http://127.0.0.1:3414",root=origin+"/itheurasia-demo",api=root+"/api/demo/monetization",auth=root+"/api/demo/auth";
-const env={...process.env,ITHEURASIA_SERVER_DEMO:"1",ITHEURASIA_DEMO_DB_PATH:dbPath,HOSTNAME:"127.0.0.1",PORT:"3414",NODE_ENV:"production"};let server;
+const env={...process.env,ITHEURASIA_SERVER_DEMO:"1",ITHEURASIA_DEMO_DB_PATH:dbPath,HOSTNAME:"127.0.0.1",PORT:"3414",NODE_ENV:"production"};let server, projectCatalog;
 async function start(){await new Promise((ok,fail)=>{const s=createServer();s.once("error",fail);s.listen(3414,"127.0.0.1",()=>s.close(ok));});server=spawn(process.execPath,["server.js"],{cwd:standalone,env,stdio:"ignore",windowsHide:true});for(let i=0;i<80;i++){if(server.exitCode!==null)throw Error("server exited");try{if((await fetch(root+"/login")).ok)return;}catch{}await delay(250);}throw Error("server unavailable");}
 async function stop(){if(!server||server.exitCode!==null||server.signalCode!==null)return;const done=new Promise(ok=>server.once("exit",ok));server.kill();await Promise.race([done,delay(5000)]);if(server.exitCode===null&&server.signalCode===null)throw Error("server did not stop");}
 const browser=await chromium.launch({executablePath:process.env.ITHEURASIA_TEST_CHROMIUM});
@@ -22,6 +23,7 @@ async function user(context,n){const email=`mono-${n}-${randomUUID()}@example.in
 async function get(context,view,id){return context.request.get(api+`?view=${view}`+(id?`&id=${id}`:""));}
 async function makeRule(admin,scope,target,kopecks){const r=await post(admin,api,{action:"addRule",scope,target,kopecks,from:"2020-01-01",to:""});assert.equal(r.status(),200);return (await r.json()).rule;}
 try{
+ projectCatalog = await startTestProjectCatalog(env.ITHEURASIA_DEMO_DB_PATH); env.ITHEURASIA_PROJECT_CATALOG_URL = projectCatalog.url;
  await start();const unauth=await ctx(),investor=await ctx(),second=await ctx(),third=await ctx(),admin=await ctx();
  assert.equal((await get(unauth,"catalog")).status(),401);
  const a=await user(investor,"a");await user(second,"b");await user(third,"c");assert.equal((await post(admin,auth,{action:"preset",role:"admin"})).status(),200);
@@ -48,4 +50,4 @@ try{
  const db=new DatabaseSync(dbPath);db.prepare("UPDATE catalog_subscriptions SET end_at=? WHERE investor_id=?").run("2000-01-01T00:00:00.000Z",a.user.id);db.close();
  assert.equal((await get(investor,"catalog")).status(),403);assert.equal((await get(investor,"catalog","p-1")).status(),403);assert.equal((await get(investor,"quote","p-1")).status(),403);assert.equal((await (await post(investor,api,{action:"trial"})).json()).active,false);
  console.log("Server subscription, role checks, catalogue, pricing priority, conflicts, concurrency and restart passed");
-}finally{await browser.close();await stop();}
+}finally{await browser.close();try { await stop(); } finally { await projectCatalog?.stop(); }}

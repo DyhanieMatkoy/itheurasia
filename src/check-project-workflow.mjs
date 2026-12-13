@@ -118,7 +118,7 @@ try {
   await page.goto(root + "/app/investor/deals");
   await main.getByText(revisionTitle, {exact: true}).waitFor();
   await page.goto(root + "/app/investor");
-  assert.ok(await main.getByText(revisionTitle, {exact: true}).count() >= 1);
+  await main.getByText(revisionTitle, {exact: true}).first().waitFor();
   const savedDeals = await page.evaluate(() => JSON.parse(localStorage.getItem("itheurasia-demo-deals-v1")));
   assert.equal(savedDeals.filter(d => d.projectId === id).length, 1);
   await page.goto(root + `/app/investor/projects/${id}`);

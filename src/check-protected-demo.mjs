@@ -1,3 +1,4 @@
+import { startTestProjectCatalog } from "./test-project-catalog-server.mjs";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { copyFileSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -70,7 +71,7 @@ const cookieFor = result => {
   for (const attr of ["HttpOnly", "SameSite=Strict", "Secure", "Path=/itheurasia-demo"]) assert.ok(cookie.includes(attr), attr);
   return cookie.split(";")[0];
 };
-let child;
+let child, projectCatalog;
 let log = "";
 async function start() {
   child = spawn(process.execPath, ["protected-server.mjs"], { env, cwd: standalone, stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
@@ -95,6 +96,8 @@ function transfer(action, path, input) {
 }
 const data = result => JSON.parse(result.body);
 try {
+  projectCatalog = await startTestProjectCatalog(database);
+  env.ITHEURASIA_PROJECT_CATALOG_URL = projectCatalog.url;
   await start();
   for (const path of [base, base + "/login", base + "/register", auth, ...["projects", "requests", "monetization"].map(value => base + "/api/demo/" + value)]) {
     assert.equal((await send(path, { basic: "" })).status, 401, path);
@@ -140,6 +143,7 @@ try {
   assert.equal(data(await send(auth, { cookie: session })).user.email, credentials.email);
   await stop();
 
+  await projectCatalog.stop();
   const invalid = transfer("restore", database, Buffer.from("invalid"));
   assert.notEqual(invalid.status, 0);
   const current = new DatabaseSync(database);
@@ -153,10 +157,12 @@ try {
     assert.equal(copy.prepare("SELECT COUNT(*) AS count FROM backup_probe").get().count, 1);
   } finally { copy.close(); }
   if (process.platform !== "win32") assert.equal(statSync(database).mode & 0o777, 0o600);
+  projectCatalog = await startTestProjectCatalog(database);
+  env.ITHEURASIA_PROJECT_CATALOG_URL = projectCatalog.url;
   await start();
   assert.equal(data(await send(auth, { cookie: session })).user.email, credentials.email);
   assert.equal(data(await post({ action: "login", ...credentials })).user.role, "investor");
   console.log("Protected pages, static assets, API and operator, secure cookies, persistence, online WAL backup and offline restore passed");
 } finally {
-  await stop();
+  try { await stop(); } finally { await projectCatalog?.stop(); }
 }

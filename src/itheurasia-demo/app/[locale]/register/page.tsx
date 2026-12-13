@@ -1,6 +1,7 @@
 "use client";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
+import { GoogleAuth } from "@/components/google-auth";
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -112,6 +113,8 @@ function RegisterForm() {
             ))}
           </div>
         </div>
+
+        <div className="mb-5"><GoogleAuth registrationRole={role} /></div>
 
         <form method="post" onSubmit={submit} className="space-y-4">
           <div>

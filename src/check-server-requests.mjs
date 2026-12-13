@@ -1,3 +1,4 @@
+import { startTestProjectCatalog } from "./test-project-catalog-server.mjs";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { spawn } from "node:child_process";
@@ -14,7 +15,7 @@ const directory = resolve(process.env.ITHEURASIA_DEMO_TEST_DIR || join(src,".tui
 mkdirSync(directory,{recursive:true});
 const origin="http://127.0.0.1:3414", root=origin+"/itheurasia-demo", endpoint=root+"/api/demo/requests";
 const env={...process.env,ITHEURASIA_SERVER_DEMO:"1",ITHEURASIA_DEMO_DB_PATH:join(directory,"demo.sqlite"),HOSTNAME:"127.0.0.1",PORT:"3414",NODE_ENV:"production"};
-let server;
+let server, projectCatalog;
 async function start() {
   await new Promise((resolve,reject) => {const socket=createServer();socket.once("error",reject);socket.listen(3414,"127.0.0.1",()=>socket.close(resolve));});
   server=spawn(process.execPath,["server.js"],{cwd:standalone,env,stdio:"ignore",windowsHide:true});
@@ -37,6 +38,8 @@ async function register(ctx,email) {
 }
 async function post(ctx,body){return ctx.request.post(endpoint,{headers:{origin},data:body});}
 try {
+  projectCatalog = await startTestProjectCatalog(env.ITHEURASIA_DEMO_DB_PATH);
+  env.ITHEURASIA_PROJECT_CATALOG_URL = projectCatalog.url;
   await start();
   const unauth=await context();assert.equal((await unauth.request.get(endpoint)).status(),401);
   const attackerPage=await unauth.newPage(); await attackerPage.goto(root+"/login");
@@ -77,4 +80,4 @@ try {
   await stop(); env.ITHEURASIA_SERVER_DEMO=""; await start();
   assert.equal((await unauth.request.post(root+"/api/demo/auth",{headers:{origin},data:{action:"preset",role:"admin"}})).status(),503);
   console.log("Server accounts, two investors, operator, repeated actions, cross-browser login, authorization, disabled mode and restart passed");
-} finally {await browser.close();await stop();}
+} finally {await browser.close();try { await stop(); } finally { await projectCatalog?.stop(); }}

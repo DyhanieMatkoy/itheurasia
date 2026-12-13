@@ -3,7 +3,7 @@ import { createHash, createHmac, randomBytes, randomUUID, scryptSync, timingSafe
 import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { DEMO_USERS, PROJECTS } from "./data";
+import { DEMO_USERS } from "./data";
 import type { Role } from "./types";
 
 export type ServerUser = { id: string; name: string; email: string; role: Role; avatar: string; contractor?: boolean };
@@ -30,32 +30,9 @@ function db() {
   if (!configured) throw new Error("ITHEURASIA_DEMO_DB_PATH is required");
   const path = resolve(configured); mkdirSync(dirname(path), { recursive: true });
   const connection = new DatabaseSync(path);
-  connection.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;
-    CREATE TABLE IF NOT EXISTS demo_users (id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE COLLATE NOCASE, role TEXT NOT NULL, avatar TEXT NOT NULL, salt TEXT NOT NULL, password_hash TEXT NOT NULL, verified INTEGER NOT NULL);
-    CREATE TABLE IF NOT EXISTS contractor_memberships (user_id TEXT PRIMARY KEY REFERENCES demo_users(id));
-    CREATE TABLE IF NOT EXISTS demo_sessions (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES demo_users(id), expires_at INTEGER NOT NULL);
-    CREATE TABLE IF NOT EXISTS demo_pending (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES demo_users(id), expires_at INTEGER NOT NULL);
-    CREATE TABLE IF NOT EXISTS demo_projects (id TEXT PRIMARY KEY, founder_id TEXT NOT NULL, status TEXT NOT NULL, revision INTEGER NOT NULL, project_json TEXT NOT NULL, deleted_at TEXT, deleted_by TEXT);
-    CREATE TABLE IF NOT EXISTS demo_project_reviews (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES demo_projects(id), revision INTEGER NOT NULL, decision TEXT NOT NULL, reason TEXT NOT NULL, actor_id TEXT NOT NULL REFERENCES demo_users(id), actor_name TEXT NOT NULL, at TEXT NOT NULL, project_name TEXT NOT NULL, UNIQUE(project_id,revision));
-    CREATE TABLE IF NOT EXISTS catalog_subscriptions (investor_id TEXT PRIMARY KEY REFERENCES demo_users(id), start_at TEXT NOT NULL, end_at TEXT NOT NULL, price_kopecks INTEGER NOT NULL);
-    CREATE TABLE IF NOT EXISTS catalog_price_rules (id TEXT PRIMARY KEY, version INTEGER NOT NULL UNIQUE, scope TEXT NOT NULL, target TEXT NOT NULL, kopecks INTEGER NOT NULL, starts TEXT NOT NULL, ends TEXT NOT NULL, active INTEGER NOT NULL, author_id TEXT NOT NULL REFERENCES demo_users(id), created_at TEXT NOT NULL, disabled_by TEXT REFERENCES demo_users(id), disabled_at TEXT);
-    CREATE TABLE IF NOT EXISTS catalog_orders (id TEXT PRIMARY KEY, investor_id TEXT NOT NULL REFERENCES demo_users(id), project_id TEXT NOT NULL, project_name TEXT NOT NULL, kopecks INTEGER NOT NULL, rule_id TEXT NOT NULL REFERENCES catalog_price_rules(id), rule_version INTEGER NOT NULL, scope TEXT NOT NULL, created_at TEXT NOT NULL, status TEXT NOT NULL, UNIQUE(investor_id,project_id));
-    CREATE TABLE IF NOT EXISTS service_requests (id TEXT PRIMARY KEY, investor_id TEXT NOT NULL REFERENCES demo_users(id), project_id TEXT NOT NULL, project_name TEXT NOT NULL, kind TEXT NOT NULL, service TEXT NOT NULL, text TEXT NOT NULL, city TEXT NOT NULL, plot TEXT NOT NULL, sample_price TEXT NOT NULL, grade TEXT NOT NULL, status TEXT NOT NULL, created_at TEXT NOT NULL, operation_key TEXT NOT NULL, fingerprint TEXT NOT NULL, UNIQUE(investor_id, operation_key));
-    CREATE TABLE IF NOT EXISTS request_messages (id TEXT PRIMARY KEY, request_id TEXT NOT NULL REFERENCES service_requests(id), sender_id TEXT NOT NULL REFERENCES demo_users(id), text TEXT NOT NULL, created_at TEXT NOT NULL, operation_key TEXT NOT NULL, fingerprint TEXT NOT NULL, UNIQUE(request_id, sender_id, operation_key));
-    CREATE TABLE IF NOT EXISTS request_actions (request_id TEXT NOT NULL REFERENCES service_requests(id), actor_id TEXT NOT NULL REFERENCES demo_users(id), operation_key TEXT NOT NULL, fingerprint TEXT NOT NULL, PRIMARY KEY(request_id,actor_id,operation_key));
-    CREATE TABLE IF NOT EXISTS request_status_history (id TEXT PRIMARY KEY, request_id TEXT NOT NULL REFERENCES service_requests(id), actor_id TEXT NOT NULL REFERENCES demo_users(id), from_status TEXT, to_status TEXT NOT NULL, created_at TEXT NOT NULL);`);
-  connection.exec(`
-    CREATE TABLE IF NOT EXISTS app_mail (
-      id TEXT PRIMARY KEY, recipient TEXT NOT NULL, subject TEXT NOT NULL, body TEXT NOT NULL,
-      kind TEXT NOT NULL, expires_at INTEGER NOT NULL, next_at INTEGER NOT NULL,
-      state TEXT NOT NULL DEFAULT 'pending', attempts INTEGER NOT NULL DEFAULT 0
-    );
-    CREATE TABLE IF NOT EXISTS app_email_challenges (
-      pending_hash TEXT PRIMARY KEY REFERENCES demo_pending(token_hash) ON DELETE CASCADE,
-      last_sent INTEGER NOT NULL, attempts INTEGER NOT NULL DEFAULT 0
-    );
-    CREATE TABLE IF NOT EXISTS app_migrations (id TEXT PRIMARY KEY);
-  `);
+  connection.exec("PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000");
+  const migration = connection.prepare("SELECT version_num FROM project_catalog_version").get();
+  if (migration?.version_num !== "0002_application_schema") { connection.close(); throw new Error("Run project catalogue Alembic migrations"); }
   if (mailEnabled()) {
     connection.exec(`BEGIN IMMEDIATE;
       DELETE FROM demo_sessions WHERE user_id IN (SELECT id FROM demo_users WHERE role='admin')
@@ -63,22 +40,17 @@ function db() {
       INSERT OR IGNORE INTO app_migrations VALUES ('mail_operator_access');
       COMMIT;`);
   }
-  const columns = connection.prepare("PRAGMA table_info(service_requests)").all();
-  if (!columns.some(column => column.name === "updated_at")) connection.exec("ALTER TABLE service_requests ADD COLUMN updated_at TEXT NOT NULL DEFAULT ''");
-  connection.exec("UPDATE service_requests SET updated_at=created_at WHERE updated_at=''");
   for (const user of DEMO_USERS) {
     const salt = randomBytes(16).toString("hex");
     connection.prepare("INSERT OR IGNORE INTO demo_users (id,name,email,role,avatar,salt,password_hash,verified) VALUES (?,?,?,?,?,?,?,1)")
       .run(user.id, user.name, user.email.toLowerCase(), user.role, user.avatar, salt, passwordHash(seedPassword, salt));
   }
-  const seedProject = connection.prepare("INSERT OR IGNORE INTO demo_projects (id,founder_id,status,revision,project_json) VALUES (?,?,?,?,?)");
-  for (const project of PROJECTS) seedProject.run(project.id, project.founderId, project.status, 0, JSON.stringify(project));
   instance = connection; return connection;
 }
 function asUser(row: Record<string, unknown> | undefined): ServerUser | null {
   return row ? { id: String(row.id), name: String(row.name), email: String(row.email), role: row.role as Role, avatar: String(row.avatar), contractor: !!db().prepare("SELECT 1 FROM contractor_memberships WHERE user_id=?").get(String(row.id)) } : null;
 }
-function cookie(request: Request, name: string) {
+export function cookie(request: Request, name: string) {
   const part = (request.headers.get("cookie") || "").split(";").map(v => v.trim()).find(v => v.startsWith(`${name}=`));
   return part?.slice(name.length + 1) || "";
 }
@@ -120,7 +92,7 @@ export function pendingEmail(request: Request) {
   const row = db().prepare("SELECT u.email FROM demo_pending p JOIN demo_users u ON u.id=p.user_id WHERE p.token_hash=? AND p.expires_at>? AND u.verified=0").get(protectedTokenHash(raw), Date.now());
   return row ? String(row.email) : null;
 }
-function createSession(userId: string) {
+export function createSession(userId: string) {
   const value = token(); db().prepare("INSERT INTO demo_sessions VALUES (?,?,?)").run(protectedTokenHash(value), userId, Date.now()+7*86400_000); return value;
 }
 export function authenticate(email: string, password: string) {

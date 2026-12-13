@@ -1,0 +1,1278 @@
+{
+  "industries": [
+    {
+      "id": "culture",
+      "color": "var(--color-ind-culture)",
+      "icon": "Palette",
+      "position": 0,
+      "names": {
+        "ru": "Культура",
+        "en": "Culture",
+        "kk": "Мәдениет",
+        "zh": "文化",
+        "uz": "Madaniyat",
+        "tg": "Маданият",
+        "hy": "Մշակույթ",
+        "be": "Культура"
+      }
+    },
+    {
+      "id": "trade",
+      "color": "var(--color-ind-trade)",
+      "icon": "ShoppingCart",
+      "position": 1,
+      "names": {
+        "ru": "Торговля",
+        "en": "Trade",
+        "kk": "Сауда",
+        "zh": "贸易",
+        "uz": "Savdo",
+        "tg": "Trade",
+        "hy": "Առևտուր",
+        "be": "Гандаль"
+      }
+    },
+    {
+      "id": "construction",
+      "color": "var(--color-ind-construction)",
+      "icon": "Building2",
+      "position": 2,
+      "names": {
+        "ru": "Строительство",
+        "en": "Construction",
+        "kk": "Құрылыс",
+        "zh": "建筑",
+        "uz": "Qurilish",
+        "tg": "Construction",
+        "hy": "Շինարարություն",
+        "be": "Будаўніцтва"
+      }
+    },
+    {
+      "id": "education",
+      "color": "var(--color-ind-education)",
+      "icon": "GraduationCap",
+      "position": 3,
+      "names": {
+        "ru": "Образование",
+        "en": "Education",
+        "kk": "Білім беру",
+        "zh": "教育",
+        "uz": "Ta'lim",
+        "tg": "Маориф",
+        "hy": "Կրթություն",
+        "be": "Адукацыя"
+      }
+    },
+    {
+      "id": "international",
+      "color": "var(--color-ind-intl)",
+      "icon": "Globe2",
+      "position": 4,
+      "names": {
+        "ru": "Международные связи",
+        "en": "International relations",
+        "kk": "Халықаралық байланыстар",
+        "zh": "国际关系",
+        "uz": "Xalqaro aloqalar",
+        "tg": "Муносибатҳои байналмилалӣ",
+        "hy": "Միջազգային կապեր",
+        "be": "Міжнародныя сувязі"
+      }
+    },
+    {
+      "id": "it",
+      "color": "var(--color-ind-it)",
+      "icon": "Cpu",
+      "position": 5,
+      "names": {
+        "ru": "IT-технологии",
+        "en": "IT technologies",
+        "kk": "IT-технологиялар",
+        "zh": "IT 技术",
+        "uz": "IT texnologiyalari",
+        "tg": "IT technologies",
+        "hy": "ՏՏ տեխնոլոգիաներ",
+        "be": "IT-тэхналогіі"
+      }
+    },
+    {
+      "id": "journalism",
+      "color": "var(--color-ind-journalism)",
+      "icon": "Newspaper",
+      "position": 6,
+      "names": {
+        "ru": "Журналистика",
+        "en": "Journalism",
+        "kk": "Журналистика",
+        "zh": "新闻业",
+        "uz": "Jurnalistika",
+        "tg": "Journalism",
+        "hy": "Լրագրություն",
+        "be": "Журналістыка"
+      }
+    },
+    {
+      "id": "tourism",
+      "color": "var(--color-ind-tourism)",
+      "icon": "Plane",
+      "position": 7,
+      "names": {
+        "ru": "Туризм",
+        "en": "Tourism",
+        "kk": "Туризм",
+        "zh": "旅游",
+        "uz": "Turizm",
+        "tg": "Туризм",
+        "hy": "Զբոսաշրջություն",
+        "be": "Турызм"
+      }
+    },
+    {
+      "id": "banking",
+      "color": "var(--color-ind-banking)",
+      "icon": "Landmark",
+      "position": 8,
+      "names": {
+        "ru": "Банковское сопровождение",
+        "en": "Banking support",
+        "kk": "Банк сүйемелдеуі",
+        "zh": "银行服务",
+        "uz": "Bankni qo'llab-quvvatlash",
+        "tg": "Дастгирии бонкӣ",
+        "hy": "Բանկային աջակցություն",
+        "be": "Банкаўскае суправаджэнне"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "p-1",
+      "name": "Silk Road Film Studios",
+      "industry": "culture",
+      "country": "Kazakhstan",
+      "stage": "seed",
+      "status": "active",
+      "shortDesc": {
+        "ru": "Киностудия полного цикла для съёмок фильмов на Великом шёлковом пути",
+        "en": "Full-cycle film studio for shooting movies along the Great Silk Road",
+        "kk": "Ұлы жібек жолы бойындағы фильмдерді түсіруге арналған толық циклді киностудия",
+        "zh": "丝绸之路沿线电影全周期制片厂"
+      },
+      "longDesc": {
+        "ru": "Комплекс из 4 павильонов общей площадью 12 000 м², постпродакшн-оборудование 4K/8K, локации в 5 странах. Цель — 12 проектов в год, средний бюджет $2.5M. Доход от съёмок + стриминговая лицензия.",
+        "en": "4-stage complex of 12 000 m², post-production 4K/8K, locations in 5 countries. Goal: 12 projects per year, average budget $2.5M. Revenue from shooting + streaming license.",
+        "kk": "12 000 м² 4 павильоннан тұратын кешен, постпродакшн 4K/8K, 5 елдегі локациялар. Мақсат: жылына 12 жоба.",
+        "zh": "4 个摄影棚共 12000 平米,4K/8K 后期,5 国取景地。目标:年产 12 部作品。"
+      },
+      "pitchDeckUrl": "https://example.com/deck.pdf",
+      "founderId": "u-fnd-1",
+      "founderName": "Дмитрий Орлов",
+      "targetAmount": 4500000,
+      "raisedAmount": 2350000,
+      "investorsCount": 38,
+      "minTicket": 25000,
+      "equityOffered": 18,
+      "roundCloseDate": "2026-03-15",
+      "cover": "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900&q=80",
+      "team": [
+        {
+          "name": "Дмитрий Орлов",
+          "role": "CEO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=dmitry&backgroundColor=8fa8ff"
+        },
+        {
+          "name": "Aigerim N.",
+          "role": "Producer",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=aigerim&backgroundColor=7cf5c4"
+        },
+        {
+          "name": "Vladimir K.",
+          "role": "CTO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=vlad&backgroundColor=ffd27a"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2025-09",
+          "title": {
+            "ru": "Студия запущена",
+            "en": "Studio launched",
+            "kk": "Студия ашылды",
+            "zh": "工作室启动"
+          },
+          "done": true
+        },
+        {
+          "date": "2025-12",
+          "title": {
+            "ru": "Первые 2 проекта",
+            "en": "First 2 projects",
+            "kk": "Алғашқы 2 жоба",
+            "zh": "首两项目"
+          },
+          "done": true
+        },
+        {
+          "date": "2026-06",
+          "title": {
+            "ru": "Закрытие раунда",
+            "en": "Round close",
+            "kk": "Раунд жабуы",
+            "zh": "轮次结束"
+          },
+          "done": false
+        }
+      ],
+      "docs": [
+        {
+          "name": "Pitch deck.pdf",
+          "size": "4.2 MB"
+        },
+        {
+          "name": "Financials 2025.xlsx",
+          "size": "1.1 MB"
+        },
+        {
+          "name": "Term sheet.pdf",
+          "size": "320 KB"
+        }
+      ],
+      "submittedAt": "2025-08-01"
+    },
+    {
+      "id": "p-2",
+      "name": "Eurasia B2B Trade Hub",
+      "industry": "trade",
+      "country": "Russia",
+      "stage": "seriesA",
+      "status": "active",
+      "shortDesc": {
+        "ru": "B2B-маркетплейс для оптовых поставок между странами ЕАЭС и Азии",
+        "en": "B2B marketplace for wholesale supplies between EAEU and Asia",
+        "kk": "ЕАЭО мен Азия арасындағы көтерме сауда маркетплейсы",
+        "zh": "欧亚经济联盟与亚洲之间的 B2B 批发市场平台"
+      },
+      "longDesc": {
+        "ru": "Платформа для 25+ товарных категорий, интеграция с таможней и логистикой. GMV $14M за первые 9 месяцев. Бизнес-модель: комиссия 3-5% + подписка.",
+        "en": "Platform for 25+ product categories, customs and logistics integration. GMV $14M in first 9 months. Model: 3-5% commission + subscription.",
+        "kk": "25+ тауар санаттары, кеден және логистика интеграциясы.",
+        "zh": "覆盖 25+ 品类,海关物流集成。前 9 月 GMV $14M。"
+      },
+      "pitchDeckUrl": "https://example.com/deck.pdf",
+      "founderId": "u-fnd-1",
+      "founderName": "Дмитрий Орлов",
+      "targetAmount": 8000000,
+      "raisedAmount": 5700000,
+      "investorsCount": 64,
+      "minTicket": 50000,
+      "equityOffered": 12,
+      "roundCloseDate": "2026-02-28",
+      "cover": "https://images.unsplash.com/photo-1553413077-190dd305871c?w=900&q=80",
+      "team": [
+        {
+          "name": "Sergey M.",
+          "role": "CEO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=sergey&backgroundColor=ffd27a"
+        },
+        {
+          "name": "Elena P.",
+          "role": "CFO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=elena&backgroundColor=8fa8ff"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2024-12",
+          "title": {
+            "ru": "Запуск",
+            "en": "Launch",
+            "kk": "Іске қосу",
+            "zh": "上线"
+          },
+          "done": true
+        },
+        {
+          "date": "2025-09",
+          "title": {
+            "ru": "GMV $14M",
+            "en": "GMV $14M",
+            "kk": "GMV $14M",
+            "zh": "GMV $14M"
+          },
+          "done": true
+        },
+        {
+          "date": "2026-04",
+          "title": {
+            "ru": "Выход на MENA",
+            "en": "MENA expansion",
+            "kk": "MENA кеңеюі",
+            "zh": "进入中东"
+          },
+          "done": false
+        }
+      ],
+      "docs": [
+        {
+          "name": "Pitch deck.pdf",
+          "size": "5.8 MB"
+        },
+        {
+          "name": "Unit economics.xlsx",
+          "size": "640 KB"
+        }
+      ],
+      "submittedAt": "2025-07-15"
+    },
+    {
+      "id": "p-3",
+      "name": "Astana Riverside District",
+      "industry": "construction",
+      "country": "Kazakhstan",
+      "stage": "seriesB",
+      "status": "active",
+      "shortDesc": {
+        "ru": "Девелопмент жилого района на 4 500 квартир в Астане",
+        "en": "Development of a residential district of 4 500 apartments in Astana",
+        "kk": "Астанадағы 4 500 пәтерден тұратын тұрғын ауданды дамыту",
+        "zh": "阿斯塔纳 4500 套公寓住宅区开发"
+      },
+      "longDesc": {
+        "ru": "Площадь 32 га, 18 жилых башен, торговая галерея, школа, парк. IRR 22%. Срок строительства 4 года.",
+        "en": "32 ha, 18 residential towers, retail gallery, school, park. IRR 22%. Construction 4 years.",
+        "kk": "32 га, 18 тұрғын мұнара.",
+        "zh": "占地 32 公顷,18 栋住宅楼。"
+      },
+      "pitchDeckUrl": "https://example.com/deck.pdf",
+      "founderId": "u-fnd-1",
+      "founderName": "Дмитрий Орлов",
+      "targetAmount": 25000000,
+      "raisedAmount": 18400000,
+      "investorsCount": 112,
+      "minTicket": 100000,
+      "equityOffered": 35,
+      "roundCloseDate": "2026-01-31",
+      "cover": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&q=80",
+      "team": [
+        {
+          "name": "Bauyrzhan A.",
+          "role": "CEO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=bauyrzhan&backgroundColor=7cf5c4"
+        },
+        {
+          "name": "Anna L.",
+          "role": "Architect",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=annal&backgroundColor=ffd27a"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2025-03",
+          "title": {
+            "ru": "Земля получена",
+            "en": "Land acquired",
+            "kk": "Жер алынды",
+            "zh": "土地获批"
+          },
+          "done": true
+        },
+        {
+          "date": "2025-11",
+          "title": {
+            "ru": "Фундамент 1-й очереди",
+            "en": "Phase 1 foundation",
+            "kk": "1-ші кезең іргетасы",
+            "zh": "一期基础"
+          },
+          "done": true
+        },
+        {
+          "date": "2026-12",
+          "title": {
+            "ru": "Сдача 1-й очереди",
+            "en": "Phase 1 delivery",
+            "kk": "1-ші кезең тапсырылды",
+            "zh": "一期交付"
+          },
+          "done": false
+        }
+      ],
+      "docs": [
+        {
+          "name": "Investment memo.pdf",
+          "size": "8.4 MB"
+        },
+        {
+          "name": "Land title.pdf",
+          "size": "1.2 MB"
+        }
+      ],
+      "submittedAt": "2025-06-10"
+    },
+    {
+      "id": "p-4",
+      "name": "SkillBridge Academy",
+      "industry": "education",
+      "country": "Uzbekistan",
+      "stage": "preSeed",
+      "status": "active",
+      "shortDesc": {
+        "ru": "Онлайн-школа цифровой переподготовки для стран Центральной Азии",
+        "en": "Online digital reskilling academy for Central Asia",
+        "kk": "Орталық Азия үшін цифрлық қайта даярлау онлайн мектебі",
+        "zh": "中亚数字再培训在线学校"
+      },
+      "longDesc": {
+        "ru": "Программы по 6 направлениям: AI, ML, Data, UX, PM, DevOps. 8-недельные когорты. Маржа 65%.",
+        "en": "Programs in 6 directions: AI, ML, Data, UX, PM, DevOps. 8-week cohorts. 65% margin.",
+        "kk": "6 бағыт бойынша бағдарламалар.",
+        "zh": "6 大方向课程。"
+      },
+      "pitchDeckUrl": "https://example.com/deck.pdf",
+      "founderId": "u-fnd-1",
+      "founderName": "Дмитрий Орлов",
+      "targetAmount": 750000,
+      "raisedAmount": 320000,
+      "investorsCount": 14,
+      "minTicket": 10000,
+      "equityOffered": 10,
+      "roundCloseDate": "2026-04-30",
+      "cover": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=80",
+      "team": [
+        {
+          "name": "Sardor K.",
+          "role": "CEO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=sardor&backgroundColor=8fa8ff"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2025-10",
+          "title": {
+            "ru": "Запуск 1-й когорты",
+            "en": "First cohort launch",
+            "kk": "1-ші когорта",
+            "zh": "首期开课"
+          },
+          "done": true
+        },
+        {
+          "date": "2026-03",
+          "title": {
+            "ru": "1 000 студентов",
+            "en": "1 000 students",
+            "kk": "1 000 студент",
+            "zh": "1000 学员"
+          },
+          "done": false
+        }
+      ],
+      "docs": [
+        {
+          "name": "Pitch deck.pdf",
+          "size": "3.2 MB"
+        }
+      ],
+      "submittedAt": "2025-09-20"
+    },
+    {
+      "id": "p-5",
+      "name": "Eurasia Trade Mission Network",
+      "industry": "international",
+      "country": "Belarus",
+      "stage": "seed",
+      "status": "active",
+      "shortDesc": {
+        "ru": "Сеть торговых миссий и B2B-выставок в 12 странах",
+        "en": "Network of trade missions and B2B exhibitions in 12 countries",
+        "kk": "12 елдегі сауда миссиялары желісі",
+        "zh": "12 国贸易代表团与 B2B 展会网络"
+      },
+      "longDesc": {
+        "ru": "Ежегодные миссии по 8 отраслям, виртуальные стенды, контакт-сервис. Доход от взносов участников и спонсоров.",
+        "en": "Annual missions across 8 industries, virtual booths, contact service. Revenue from participant fees and sponsors.",
+        "kk": "8 сала бойынша жыл сайынғы миссиялар.",
+        "zh": "8 大行业年度任务。"
+      },
+      "pitchDeckUrl": "https://example.com/deck.pdf",
+      "founderId": "u-fnd-1",
+      "founderName": "Дмитрий Орлов",
+      "targetAmount": 1500000,
+      "raisedAmount": 680000,
+      "investorsCount": 22,
+      "minTicket": 25000,
+      "equityOffered": 15,
+      "roundCloseDate": "2026-05-31",
+      "cover": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900&q=80",
+      "team": [
+        {
+          "name": "Igor V.",
+          "role": "CEO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=igor&backgroundColor=7cd9ff"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2025-04",
+          "title": {
+            "ru": "Миссия в Дубае",
+            "en": "Mission in Dubai",
+            "kk": "Дубай миссиясы",
+            "zh": "迪拜任务"
+          },
+          "done": true
+        },
+        {
+          "date": "2026-02",
+          "title": {
+            "ru": "Миссия в Шанхае",
+            "en": "Mission in Shanghai",
+            "kk": "Шанхай миссиясы",
+            "zh": "上海任务"
+          },
+          "done": false
+        }
+      ],
+      "docs": [
+        {
+          "name": "Pitch deck.pdf",
+          "size": "2.9 MB"
+        }
+      ],
+      "submittedAt": "2025-10-05"
+    },
+    {
+      "id": "p-6",
+      "name": "NeuroStack AI",
+      "industry": "it",
+      "country": "Armenia",
+      "stage": "seriesA",
+      "status": "active",
+      "shortDesc": {
+        "ru": "SaaS-платформа AI-аналитики для розничной торговли",
+        "en": "AI analytics SaaS platform for retail",
+        "kk": "Бөлшек саудаға арналған AI-аналитика SaaS платформасы",
+        "zh": "零售行业 AI 分析 SaaS 平台"
+      },
+      "longDesc": {
+        "ru": "Прогноз спроса, динамическое ценообразование, оптимизация полок. 142 клиента. ARR $3.4M.",
+        "en": "Demand forecasting, dynamic pricing, shelf optimization. 142 clients. ARR $3.4M.",
+        "kk": "Сұраныс болжамы, динамикалық баға белгілеу.",
+        "zh": "需求预测、动态定价。"
+      },
+      "pitchDeckUrl": "https://example.com/deck.pdf",
+      "founderId": "u-fnd-1",
+      "founderName": "Дмитрий Орлов",
+      "targetAmount": 6000000,
+      "raisedAmount": 4200000,
+      "investorsCount": 51,
+      "minTicket": 50000,
+      "equityOffered": 14,
+      "roundCloseDate": "2026-03-31",
+      "cover": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80",
+      "team": [
+        {
+          "name": "Aram S.",
+          "role": "CEO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=aram&backgroundColor=c189ff"
+        },
+        {
+          "name": "Lilit H.",
+          "role": "CTO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=lilit&backgroundColor=8fa8ff"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2024-09",
+          "title": {
+            "ru": "100 клиентов",
+            "en": "100 clients",
+            "kk": "100 клиент",
+            "zh": "100 客户"
+          },
+          "done": true
+        },
+        {
+          "date": "2025-09",
+          "title": {
+            "ru": "ARR $3.4M",
+            "en": "ARR $3.4M",
+            "kk": "ARR $3.4M",
+            "zh": "ARR $3.4M"
+          },
+          "done": true
+        },
+        {
+          "date": "2026-06",
+          "title": {
+            "ru": "Выход на MENA",
+            "en": "MENA expansion",
+            "kk": "MENA",
+            "zh": "中东市场"
+          },
+          "done": false
+        }
+      ],
+      "docs": [
+        {
+          "name": "Pitch deck.pdf",
+          "size": "6.1 MB"
+        },
+        {
+          "name": "ARR breakdown.xlsx",
+          "size": "820 KB"
+        }
+      ],
+      "submittedAt": "2025-07-01"
+    },
+    {
+      "id": "p-7",
+      "name": "Caspian Logistics Co.",
+      "industry": "trade",
+      "country": "Azerbaijan",
+      "stage": "seed",
+      "status": "active",
+      "shortDesc": {
+        "ru": "Логистический оператор каспийского коридора: ТМЖ + мультимодал",
+        "en": "Logistics operator of the Caspian corridor: TMJ + multimodal",
+        "kk": "Каспий дәлізінің логистикалық операторы",
+        "zh": "里海走廊物流运营商"
+      },
+      "longDesc": {
+        "ru": "14自有+партнёрских фур, терминалы в Баку и Актау. GMV логистики $8M.",
+        "en": "14 own+partner trucks, terminals in Baku and Aktau. Logistics GMV $8M.",
+        "kk": "14 өз+партнер көлігі, Баку мен Ақтау терминалдары.",
+        "zh": "14 辆自有+合作车辆,巴库与阿克套码头。"
+      },
+      "pitchDeckUrl": "https://example.com/deck.pdf",
+      "founderId": "u-fnd-1",
+      "founderName": "Дмитрий Орлов",
+      "targetAmount": 2200000,
+      "raisedAmount": 1100000,
+      "investorsCount": 19,
+      "minTicket": 25000,
+      "equityOffered": 12,
+      "roundCloseDate": "2026-04-15",
+      "cover": "https://images.unsplash.com/photo-1601584115387-060d1a23a564?w=900&q=80",
+      "team": [
+        {
+          "name": "Ruslan A.",
+          "role": "CEO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=ruslan&backgroundColor=ffd27a"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2025-05",
+          "title": {
+            "ru": "Запуск коридора",
+            "en": "Corridor launch",
+            "kk": "Дәліз іске қосылды",
+            "zh": "走廊开通"
+          },
+          "done": true
+        }
+      ],
+      "docs": [
+        {
+          "name": "Pitch deck.pdf",
+          "size": "4.0 MB"
+        }
+      ],
+      "submittedAt": "2025-09-10"
+    },
+    {
+      "id": "p-8",
+      "name": "Eurasian Cinematheque",
+      "industry": "culture",
+      "country": "Armenia",
+      "stage": "preSeed",
+      "status": "active",
+      "shortDesc": {
+        "ru": "Стриминговая платформа для авторского кино стран Евразии",
+        "en": "Streaming platform for auteur cinema of Eurasian countries",
+        "kk": "Еуразия елдерінің авторлық киноларына арналған стриминг платформасы",
+        "zh": "欧亚作者电影流媒体平台"
+      },
+      "longDesc": {
+        "ru": "Каталог 320 фильмов, эксклюзивные права на 45. Подписка $4.99/мес.",
+        "en": "Catalog of 320 films, exclusive rights to 45. Subscription $4.99/mo.",
+        "kk": "320 фильм каталогы, 45 эксклюзивті құқық.",
+        "zh": "320 部影片目录,45 部独家版权。"
+      },
+      "pitchDeckUrl": "https://example.com/deck.pdf",
+      "founderId": "u-fnd-1",
+      "founderName": "Дмитрий Орлов",
+      "targetAmount": 900000,
+      "raisedAmount": 410000,
+      "investorsCount": 12,
+      "minTicket": 10000,
+      "equityOffered": 8,
+      "roundCloseDate": "2026-06-30",
+      "cover": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=900&q=80",
+      "team": [
+        {
+          "name": "Narine A.",
+          "role": "CEO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=narine&backgroundColor=ff8fb1"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2025-11",
+          "title": {
+            "ru": "Запуск платформы",
+            "en": "Platform launch",
+            "kk": "Платформа іске қосылды",
+            "zh": "平台上线"
+          },
+          "done": true
+        }
+      ],
+      "docs": [
+        {
+          "name": "Pitch deck.pdf",
+          "size": "2.7 MB"
+        }
+      ],
+      "submittedAt": "2025-10-20"
+    },
+    {
+      "id": "p-9",
+      "name": "Minsk Smart Towers",
+      "industry": "construction",
+      "country": "Belarus",
+      "stage": "seed",
+      "status": "active",
+      "shortDesc": {
+        "ru": "Два умных офисных небоскрёба класса A в Минске",
+        "en": "Two smart class-A office skyscrapers in Minsk",
+        "kk": "Минскідегі екеуі A класы ақылды кеңсе небоскрёбтері",
+        "zh": "明斯克两座 A 级智能办公摩天楼"
+      },
+      "longDesc": {
+        "ru": "Площадь 38 000 м², LEED Platinum. Аренда $24/м²/мес, заполнение 78%.",
+        "en": "38 000 m², LEED Platinum. Rent $24/m²/mo, occupancy 78%.",
+        "kk": "38 000 м², LEED Platinum. Жалға алу $24/м²/ай.",
+        "zh": "38000 平米,LEED 铂金认证。"
+      },
+      "pitchDeckUrl": "https://example.com/deck.pdf",
+      "founderId": "u-fnd-1",
+      "founderName": "Дмитрий Орлов",
+      "targetAmount": 12000000,
+      "raisedAmount": 8900000,
+      "investorsCount": 41,
+      "minTicket": 100000,
+      "equityOffered": 28,
+      "roundCloseDate": "2026-02-15",
+      "cover": "https://images.unsplash.com/photo-1460317442991-0ec209397f4b?w=900&q=80",
+      "team": [
+        {
+          "name": "Andrei P.",
+          "role": "CEO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=andrei&backgroundColor=8fa8ff"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2025-04",
+          "title": {
+            "ru": "Каркас 1-й башни",
+            "en": "Tower 1 frame",
+            "kk": "1-ші мұнара қаңқасы",
+            "zh": "一号楼主体"
+          },
+          "done": true
+        }
+      ],
+      "docs": [
+        {
+          "name": "Investment memo.pdf",
+          "size": "7.8 MB"
+        }
+      ],
+      "submittedAt": "2025-07-25"
+    },
+    {
+      "id": "p-10",
+      "name": "Bishkek Tech Bootcamp",
+      "industry": "education",
+      "country": "Kyrgyzstan",
+      "stage": "idea",
+      "status": "review",
+      "shortDesc": {
+        "ru": "Оффлайн-буткемп по веб-разработке в Бишкеке",
+        "en": "Offline web-dev bootcamp in Bishkek",
+        "kk": "Бішкекте веб-дамыту буткемі",
+        "zh": "比什凯克线下 Web 开发训练营"
+      },
+      "longDesc": {
+        "ru": "16-недельные потоки, 60 студентов/когорта, трудоустройство 85%.",
+        "en": "16-week cohorts, 60 students/cohort, 85% job placement.",
+        "kk": "16-апталық когорталар.",
+        "zh": "16 周一期。"
+      },
+      "pitchDeckUrl": "https://example.com/deck.pdf",
+      "founderId": "u-fnd-1",
+      "founderName": "Дмитрий Орлов",
+      "targetAmount": 400000,
+      "raisedAmount": 0,
+      "investorsCount": 0,
+      "minTicket": 5000,
+      "equityOffered": 7,
+      "roundCloseDate": "2026-07-31",
+      "cover": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=900&q=80",
+      "team": [
+        {
+          "name": "Aibek T.",
+          "role": "CEO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=aibek&backgroundColor=7cf5c4"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2026-02",
+          "title": {
+            "ru": "Запуск первой когорты",
+            "en": "First cohort",
+            "kk": "Бірінші когорта",
+            "zh": "首期启动"
+          },
+          "done": false
+        }
+      ],
+      "docs": [
+        {
+          "name": "Pitch deck.pdf",
+          "size": "2.4 MB"
+        }
+      ],
+      "submittedAt": "2025-12-01"
+    },
+    {
+      "id": "p-11",
+      "name": "Shanghai-Moscow Cargo Link",
+      "industry": "international",
+      "country": "China",
+      "stage": "seed",
+      "status": "review",
+      "shortDesc": {
+        "ru": "Прямой карго-маршрут Шанхай — Москва с цифровой таможней",
+        "en": "Direct cargo route Shanghai — Moscow with digital customs",
+        "kk": "Шанхай — Мәскеу тікелей карго бағыты",
+        "zh": "上海—莫斯科直达货运线"
+      },
+      "longDesc": {
+        "ru": "Сокращение времени доставки с 28 до 14 дней. Объём 600 TEU/мес.",
+        "en": "Cut delivery time from 28 to 14 days. Volume 600 TEU/mo.",
+        "kk": "Жеткізу уақытын 28-ден 14 күнге дейін қысқарту.",
+        "zh": "将运输时间从 28 天缩短到 14 天。"
+      },
+      "pitchDeckUrl": "https://example.com/deck.pdf",
+      "founderId": "u-fnd-1",
+      "founderName": "Дмитрий Орлов",
+      "targetAmount": 3000000,
+      "raisedAmount": 0,
+      "investorsCount": 0,
+      "minTicket": 50000,
+      "equityOffered": 15,
+      "roundCloseDate": "2026-05-15",
+      "cover": "https://images.unsplash.com/photo-1493946740644-2d8a1f1a6aff?w=900&q=80",
+      "team": [
+        {
+          "name": "Wei L.",
+          "role": "CEO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=wei&backgroundColor=c189ff"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2026-04",
+          "title": {
+            "ru": "Первый рейс",
+            "en": "First shipment",
+            "kk": "Алғашқы рейс",
+            "zh": "首航"
+          },
+          "done": false
+        }
+      ],
+      "docs": [
+        {
+          "name": "Pitch deck.pdf",
+          "size": "3.6 MB"
+        }
+      ],
+      "submittedAt": "2025-12-03"
+    },
+    {
+      "id": "p-12",
+      "name": "Quantum Retail OS",
+      "industry": "it",
+      "country": "Russia",
+      "stage": "idea",
+      "status": "review",
+      "shortDesc": {
+        "ru": "Операционная система для управления розничной сетью на квантовых алгоритмах",
+        "en": "Operating system for retail chain management on quantum algorithms",
+        "kk": "Кванттық алгоритмдерге негізделген бөлшек сауда басқару ОЖ",
+        "zh": "量子算法驱动的零售网络管理操作系统"
+      },
+      "longDesc": {
+        "ru": "MVP: оптимизация цепочек поставок и ценообразования. PoC с 2 ритейлерами.",
+        "en": "MVP: supply chain and pricing optimization. PoC with 2 retailers.",
+        "kk": "MVP: тізбек пен баға оптимизациясы.",
+        "zh": "MVP:供应链与定价优化。"
+      },
+      "pitchDeckUrl": "https://example.com/deck.pdf",
+      "founderId": "u-fnd-1",
+      "founderName": "Дмитрий Орлов",
+      "targetAmount": 1200000,
+      "raisedAmount": 0,
+      "investorsCount": 0,
+      "minTicket": 25000,
+      "equityOffered": 12,
+      "roundCloseDate": "2026-06-15",
+      "cover": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=80",
+      "team": [
+        {
+          "name": "Pavel K.",
+          "role": "CEO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=pavel&backgroundColor=7cd9ff"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2026-03",
+          "title": {
+            "ru": "PoC с ритейлером",
+            "en": "PoC with retailer",
+            "kk": "PoC",
+            "zh": "PoC"
+          },
+          "done": false
+        }
+      ],
+      "docs": [
+        {
+          "name": "Pitch deck.pdf",
+          "size": "3.1 MB"
+        }
+      ],
+      "submittedAt": "2025-12-05"
+    },
+    {
+      "id": "p-13",
+      "name": "Eurasia Investigative News",
+      "industry": "journalism",
+      "country": "Russia",
+      "stage": "seed",
+      "status": "active",
+      "shortDesc": {
+        "ru": "Независимое агентство расследовательской журналистики для стран ЕАЭС",
+        "en": "Independent investigative journalism agency for EAEU countries",
+        "kk": "ЕАЭО елдеріне арналған тәуелсіз тергеу журналистикасы агенттігі",
+        "zh": "针对欧亚经济联盟国家的独立调查新闻机构"
+      },
+      "longDesc": {
+        "ru": "Сеть из 24 журналистов в 8 странах, своя платформа публикации с защитой источников, редакция в Алматы. Доход: подписка + гранты + синдикация. 1.2M уникальных читателей в месяц.",
+        "en": "Network of 24 journalists across 8 countries, self-published platform with source protection, editorial office in Almaty. Revenue: subscription + grants + syndication. 1.2M unique readers per month.",
+        "kk": "8 елде 24 журналисттен тұратын желі, Алматыдағы редакция.",
+        "zh": "8 国 24 名记者的网络,阿拉木图编辑部。"
+      },
+      "pitchDeckUrl": "https://example.com/deck.pdf",
+      "founderId": "u-fnd-1",
+      "founderName": "Дмитрий Орлов",
+      "targetAmount": 1800000,
+      "raisedAmount": 920000,
+      "investorsCount": 27,
+      "minTicket": 15000,
+      "equityOffered": 14,
+      "roundCloseDate": "2026-04-30",
+      "cover": "https://images.unsplash.com/photo-1495020689067-958852a7765c?w=900&q=80",
+      "team": [
+        {
+          "name": "Madina K.",
+          "role": "Editor-in-chief",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=madina&backgroundColor=ffd27a"
+        },
+        {
+          "name": "Anton R.",
+          "role": "CTO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=anton&backgroundColor=8fa8ff"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2025-05",
+          "title": {
+            "ru": "Запуск платформы",
+            "en": "Platform launch",
+            "kk": "Платформа іске қосылды",
+            "zh": "平台上线"
+          },
+          "done": true
+        },
+        {
+          "date": "2025-10",
+          "title": {
+            "ru": "1M читателей",
+            "en": "1M readers",
+            "kk": "1M оқырман",
+            "zh": "100万读者"
+          },
+          "done": true
+        },
+        {
+          "date": "2026-06",
+          "title": {
+            "ru": "Бюро в 12 странах",
+            "en": "Bureaus in 12 countries",
+            "kk": "12 елде бюро",
+            "zh": "12国分社"
+          },
+          "done": false
+        }
+      ],
+      "docs": [
+        {
+          "name": "Pitch deck.pdf",
+          "size": "4.4 MB"
+        },
+        {
+          "name": "Editorial policy.pdf",
+          "size": "640 KB"
+        }
+      ],
+      "submittedAt": "2025-08-22"
+    },
+    {
+      "id": "p-14",
+      "name": "Silk Road Heritage Tours",
+      "industry": "tourism",
+      "country": "Uzbekistan",
+      "stage": "seed",
+      "status": "active",
+      "shortDesc": {
+        "ru": "Премиум-туроператор по историческим городам Великого шёлкового пути",
+        "en": "Premium tour operator across historic cities of the Great Silk Road",
+        "kk": "Ұлы жібек жолының тарихи қалалары бойынша премиум туроператоры",
+        "zh": "丝绸之路历史名城高端旅游运营商"
+      },
+      "longDesc": {
+        "ru": "Авторские маршруты Самарканд-Бухара-Хива-Мерв, бутик-отели, локальные гиды-историки. 1 800 туристов в год, средний чек $2 400. Маржа 32%.",
+        "en": "Curated routes Samarkand-Bukhara-Khiva-Merv, boutique hotels, local historian-guides. 1 800 tourists per year, average check $2 400. 32% margin.",
+        "kk": "Самарқанд-Бұхара-Хиуа-Мерв бағыттары, бутик-қонақүйлер.",
+        "zh": "撒马尔罕-布哈拉-希瓦-梅尔夫路线,精品酒店。"
+      },
+      "pitchDeckUrl": "https://example.com/deck.pdf",
+      "founderId": "u-fnd-1",
+      "founderName": "Дмитрий Орлов",
+      "targetAmount": 2400000,
+      "raisedAmount": 1580000,
+      "investorsCount": 34,
+      "minTicket": 25000,
+      "equityOffered": 16,
+      "roundCloseDate": "2026-05-20",
+      "cover": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&q=80",
+      "team": [
+        {
+          "name": "Jasur T.",
+          "role": "CEO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=jasur&backgroundColor=7cf5c4"
+        },
+        {
+          "name": "Lola A.",
+          "role": "Head of product",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=lola&backgroundColor=ffd27a"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2025-04",
+          "title": {
+            "ru": "Запуск 4 маршрутов",
+            "en": "4 routes launched",
+            "kk": "4 бағыт іске қосылды",
+            "zh": "上线4条路线"
+          },
+          "done": true
+        },
+        {
+          "date": "2025-10",
+          "title": {
+            "ru": "1 800 туристов",
+            "en": "1 800 tourists",
+            "kk": "1 800 турист",
+            "zh": "1800游客"
+          },
+          "done": true
+        },
+        {
+          "date": "2026-04",
+          "title": {
+            "ru": "Открытие 2 бутик-отелей",
+            "en": "2 boutique hotels open",
+            "kk": "2 бутик-қонақүй ашылуы",
+            "zh": "2家精品酒店开业"
+          },
+          "done": false
+        }
+      ],
+      "docs": [
+        {
+          "name": "Pitch deck.pdf",
+          "size": "5.2 MB"
+        },
+        {
+          "name": "Routes & economics.xlsx",
+          "size": "980 KB"
+        }
+      ],
+      "submittedAt": "2025-09-05"
+    },
+    {
+      "id": "p-15",
+      "name": "Caspian Travel Tech",
+      "industry": "tourism",
+      "country": "Azerbaijan",
+      "stage": "idea",
+      "status": "review",
+      "shortDesc": {
+        "ru": "Платформа для бронирования авторских туров по Каспийскому региону",
+        "en": "Booking platform for curated tours in the Caspian region",
+        "kk": "Каспий аймағындағы авторлық саяхаттарды брондау платформасы",
+        "zh": "里海地区精选旅游预订平台"
+      },
+      "longDesc": {
+        "ru": "Маркетплейс туроператоров и туристов, цифровая маршрутизация, AI-рекомендации. PoC: 18 партнёрских туроператоров.",
+        "en": "Marketplace of tour operators and tourists, digital routing, AI recommendations. PoC: 18 partner tour operators.",
+        "kk": "Туроператорлар мен туристер маркетплейсы, AI ұсыныстары.",
+        "zh": "旅行社与游客市场平台,AI推荐。"
+      },
+      "pitchDeckUrl": "https://example.com/deck.pdf",
+      "founderId": "u-fnd-1",
+      "founderName": "Дмитрий Орлов",
+      "targetAmount": 600000,
+      "raisedAmount": 0,
+      "investorsCount": 0,
+      "minTicket": 10000,
+      "equityOffered": 8,
+      "roundCloseDate": "2026-07-15",
+      "cover": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=900&q=80",
+      "team": [
+        {
+          "name": "Naila A.",
+          "role": "CEO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=naila&backgroundColor=ffd27a"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2026-04",
+          "title": {
+            "ru": "Запуск платформы",
+            "en": "Platform launch",
+            "kk": "Платформа іске қосылды",
+            "zh": "平台上线"
+          },
+          "done": false
+        }
+      ],
+      "docs": [
+        {
+          "name": "Pitch deck.pdf",
+          "size": "2.8 MB"
+        }
+      ],
+      "submittedAt": "2025-12-06"
+    },
+    {
+      "id": "p-16",
+      "name": "Eurasia Escrow & Settlement",
+      "industry": "banking",
+      "country": "Kazakhstan",
+      "stage": "seriesA",
+      "status": "active",
+      "shortDesc": {
+        "ru": "Эскроу-сервис и расчётное обслуживание для инвестиционных сделок на платформе",
+        "en": "Escrow service and settlement operations for investment deals on the platform",
+        "kk": "Платформадағы инвестициялық мәмілелерге арналған эскроу және есеп айырысу қызметі",
+        "zh": "为平台投资交易提供托管与结算服务"
+      },
+      "longDesc": {
+        "ru": "Лицензия эскроу-агента, интеграция с 12 банками ЕАЭС, валютный контроль, аккредитивы и банковские гарантии. $14M под эскроу, 380 закрытых сделок.",
+        "en": "Escrow agent license, integration with 12 EAEU banks, currency control, letters of credit and bank guarantees. $14M under escrow, 380 closed deals.",
+        "kk": "Эскроу агент лицензиясы, 12 ЕАЭО банкпен интеграция.",
+        "zh": "托管代理牌照,与12家欧亚银行集成。"
+      },
+      "pitchDeckUrl": "https://example.com/deck.pdf",
+      "founderId": "u-fnd-1",
+      "founderName": "Дмитрий Орлов",
+      "targetAmount": 5000000,
+      "raisedAmount": 3600000,
+      "investorsCount": 47,
+      "minTicket": 50000,
+      "equityOffered": 11,
+      "roundCloseDate": "2026-04-15",
+      "cover": "https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=900&q=80",
+      "team": [
+        {
+          "name": "Timur B.",
+          "role": "CEO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=timur&backgroundColor=8fa8ff"
+        },
+        {
+          "name": "Olga S.",
+          "role": "CFO",
+          "avatar": "https://api.dicebear.com/9.x/notionists/svg?seed=olga&backgroundColor=ffd27a"
+        }
+      ],
+      "milestones": [
+        {
+          "date": "2025-03",
+          "title": {
+            "ru": "Лицензия эскроу-агента",
+            "en": "Escrow agent license",
+            "kk": "Эскроу агент лицензиясы",
+            "zh": "托管牌照"
+          },
+          "done": true
+        },
+        {
+          "date": "2025-09",
+          "title": {
+            "ru": "$10M под эскроу",
+            "en": "$10M under escrow",
+            "kk": "$10M эскроуда",
+            "zh": "$10M托管"
+          },
+          "done": true
+        },
+        {
+          "date": "2026-06",
+          "title": {
+            "ru": "Выход на MENA",
+            "en": "MENA expansion",
+            "kk": "MENA",
+            "zh": "中东市场"
+          },
+          "done": false
+        }
+      ],
+      "docs": [
+        {
+          "name": "Pitch deck.pdf",
+          "size": "6.7 MB"
+        },
+        {
+          "name": "Escrow license.pdf",
+          "size": "2.1 MB"
+        }
+      ],
+      "submittedAt": "2025-07-18"
+    }
+  ]
+}

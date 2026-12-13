@@ -1,4 +1,5 @@
 "use client";
+import { useIndustries } from "@/lib/industries";
 import { useTranslations, useLocale } from "next-intl";
 import { useParams } from "next/navigation";
 import { Link } from "@/i18n/routing";
@@ -11,7 +12,7 @@ import { ProjectWorkPlan } from "@/components/project-work-plan";
 import { Tabs } from "@/components/ui/tabs";
 import { Input, Label, Textarea, Select } from "@/components/ui/input";
 import { IndustryIcon } from "@/components/ui/industry-icon";
-import { INDUSTRIES, COUNTRIES, TRANSACTIONS, industryColor, stageLabel } from "@/lib/data";
+import { COUNTRIES, TRANSACTIONS, stageLabel } from "@/lib/data";
 import { localizedText, formatMoney, pct, formatDate } from "@/lib/utils";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth";
@@ -39,6 +40,7 @@ import {
 
 function ProjectWorkflow({ entry }: { entry: RecordEntry }) {
   const t = useTranslations();
+  const { industryLabel } = useIndustries();
   const locale = useLocale();
   const { project, reviews } = entry;
   const statusKey = `founder.projects.status${project.status[0].toUpperCase()}${project.status.slice(1)}`;
@@ -57,7 +59,7 @@ function ProjectWorkflow({ entry }: { entry: RecordEntry }) {
         </Link>}
       </div>
       <Card className="space-y-3 p-5">
-        <p className="text-xs text-fg-muted">{t(`industries.${project.industry}`)} · {project.country} · {stageLabel(project.stage, locale)}</p>
+        <p className="text-xs text-fg-muted">{industryLabel(project.industry)} · {project.country} · {stageLabel(project.stage, locale)}</p>
         <p>{project.shortDesc.en}</p>
         <p className="whitespace-pre-wrap text-sm text-fg-muted">{project.longDesc.en}</p>
         <dl className="grid gap-3 sm:grid-cols-2">
@@ -84,6 +86,7 @@ function ProjectWorkflow({ entry }: { entry: RecordEntry }) {
 
 export default function FounderProjectEdit() {
   const t = useTranslations();
+  const { industries, industryLabel } = useIndustries();
   const locale = useLocale();
   const params = useParams<{ id: string }>();
   const { user } = useAuth();
@@ -142,7 +145,7 @@ export default function FounderProjectEdit() {
           <div className="flex items-center gap-2 mb-2">
             <Badge tone={project.industry as any}>
               <IndustryIcon industry={project.industry} size={11} />
-              {t(`industries.${project.industry}`)}
+              {industryLabel(project.industry)}
             </Badge>
             <Badge tone={project.status === "active" ? "mint" : "amber"}>
               {t(`founder.projects.status${project.status.charAt(0).toUpperCase()}${project.status.slice(1)}`)}
@@ -182,8 +185,8 @@ export default function FounderProjectEdit() {
               <div>
                 <Label>{t("founder.wizard.industry")}</Label>
                 <Select defaultValue={project.industry}>
-                  {INDUSTRIES.map((i) => (
-                    <option key={i.id} value={i.id}>{t(`industries.${i.id}`)}</option>
+                  {industries.filter(item => !item.archived || item.id === project.industry).map((i) => (
+                    <option key={i.id} value={i.id}>{industryLabel(i.id)}</option>
                   ))}
                 </Select>
               </div>

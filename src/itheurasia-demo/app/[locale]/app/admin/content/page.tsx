@@ -4,12 +4,13 @@ import { useTranslations } from "next-intl";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input, Label } from "@/components/ui/input";
+import { Input } from "@/components/ui/input";
 import { Tabs } from "@/components/ui/tabs";
-import { IndustryIcon } from "@/components/ui/industry-icon";
-import { INDUSTRIES, STAGES } from "@/lib/data";
+import { IndustryManagement } from "@/components/industry-management";
+import { OperatorCatalog } from "@/components/operator-catalog";
+import { STAGES } from "@/lib/data";
 import { useState } from "react";
-import { Plus, Pencil, Trash2, Check } from "lucide-react";
+import { Plus, Pencil, Check } from "lucide-react";
 
 const LOCALES = [
   { code: "ru", label: "Русский", completion: 100 },
@@ -31,6 +32,7 @@ export default function ContentPage() {
 
   const tabs = [
     { id: "industries", label: t("admin.content.industries") },
+    { id: "projects", label: t("investor.nav.catalog") },
     { id: "stages", label: t("admin.content.stages") },
     { id: "fees", label: t("admin.content.fees") },
     { id: "localizations", label: t("admin.content.localizations") },
@@ -43,72 +45,13 @@ export default function ContentPage() {
         <h1 className="text-2xl font-bold font-[family-name:var(--font-display)]">
           {t("admin.content.title")}
         </h1>
-        <p className="text-sm text-fg-muted mt-1">Manage platform dictionaries and content</p>
       </div>
 
       <Tabs tabs={tabs} active={tab} onChange={setTab} />
 
       {tab === "demo-prices" && <DemoPriceRules />}
-      {tab === "industries" && (
-        <Card className="overflow-hidden">
-          <div className="p-4 border-b border-white/[0.06] flex items-center justify-between">
-            <h3 className="text-sm font-medium">{t("admin.content.industries")}</h3>
-            <Button variant="primary" size="sm">
-              <Plus size={12} /> Add
-            </Button>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-xs text-fg-dim uppercase tracking-wide border-b border-white/[0.06]">
-                  <th className="text-left font-medium px-4 py-3">{t("common.name")}</th>
-                  <th className="text-left font-medium px-4 py-3">Color</th>
-                  <th className="text-right font-medium px-4 py-3">{t("admin.users.actions")}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/[0.06]">
-                {INDUSTRIES.map((ind) => (
-                  <tr key={ind.id} className="hover:bg-white/[0.02]">
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-2.5">
-                        <div
-                          className="h-8 w-8 rounded-lg flex items-center justify-center"
-                          style={{ background: `${ind.color}22`, color: ind.color }}
-                        >
-                          <IndustryIcon industry={ind.id} size={14} />
-                        </div>
-                        <div>
-                          <div className="font-medium">{t(`industries.${ind.id}`)}</div>
-                          <div className="text-xs text-fg-dim">{ind.id}</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className="h-4 w-4 rounded"
-                          style={{ background: ind.color }}
-                        />
-                        <span className="text-xs font-mono text-fg-muted">{ind.color}</span>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <div className="flex items-center justify-end gap-1">
-                        <button className="h-7 w-7 rounded-md hover:bg-white/[0.06] flex items-center justify-center text-fg-dim hover:text-fg">
-                          <Pencil size={12} />
-                        </button>
-                        <button className="h-7 w-7 rounded-md hover:bg-rose/10 flex items-center justify-center text-fg-dim hover:text-rose">
-                          <Trash2 size={12} />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Card>
-      )}
+      {tab === "industries" && <IndustryManagement />}
+      {tab === "projects" && <OperatorCatalog />}
 
       {tab === "stages" && (
         <Card className="overflow-hidden">

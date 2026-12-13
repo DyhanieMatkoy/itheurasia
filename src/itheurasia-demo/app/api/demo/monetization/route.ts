@@ -1,8 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { demoDb, readDemoJson, requireSameOrigin, sessionUser, type ServerUser } from "@/lib/server-demo-db";
-import { INDUSTRIES } from "@/lib/data";
-import { publicProject, publicProjects } from "@/lib/server-projects";
+import { projectCatalog } from "@/lib/project-catalog-server";
+import { activeIndustry, publicProject } from "@/lib/server-projects";
+import type { Project } from "@/lib/types";
 import { calculatePrice, overlaps } from "@/lib/demo-pricing.mjs";
 
 export const runtime = "nodejs";
@@ -30,7 +31,7 @@ function getOrder(user:ServerUser,id:string) {
  const row=demoDb().prepare("SELECT * FROM catalog_orders WHERE investor_id=? AND project_id=?").get(user.id,id);
  return row ? {id:row.id,investorId:row.investor_id,projectId:row.project_id,projectName:row.project_name,kopecks:row.kopecks,ruleId:row.rule_id,ruleVersion:row.rule_version,scope:row.scope,at:row.created_at,status:row.status}:null;
 }
-export function GET(request:Request) {
+export async function GET(request:Request) {
  try {
   const user=sessionUser(request);if(!user)return response({error:"unauthorized"},401);
   const url=new URL(request.url), view=url.searchParams.get("view");
@@ -42,8 +43,9 @@ export function GET(request:Request) {
   if(view==="catalog") {
     if(user.role!=="admin" && !active(user))return response({error:"forbidden"},403);
     const id=url.searchParams.get("id");
-    if(id) {const project=findProject(id);if(!project)return response({error:"notFound"},404);return response({project});}
-    const projects=publicProjects();
+    const result = await projectCatalog(id ? "/published?id=" + encodeURIComponent(id) : "/published");
+    if (id || result.status !== 200) return response(result.data, result.status);
+    const projects: Project[] = result.data.projects;
     return response({projects:user.role==="admin" ? projects.map(({id,name,industry})=>({id,name,industry})) : projects});
   }
   if(view==="quote") {
@@ -67,8 +69,8 @@ export async function POST(request:Request) {
   }
   if(v.action==="addRule") {
     if(user.role!=="admin")return response({error:"forbidden"},403);
-    if(!dayValid(v.from)||(v.to && (!dayValid(v.to)||v.to<v.from))||(v.scope==="catalog" && v.target!=="*")||(v.scope==="section" && !INDUSTRIES.some(i=>i.id===v.target))||(v.scope==="lot" && !findProject(v.target)))return response({error:"invalid"},400);
-    const rule=transact(()=>{const existing=rules();const candidate={...v,active:true};if(existing.some(item=>overlaps(item,candidate)))throw Error("overlap");const version=Math.max(0,...existing.map(item=>item.version))+1;const ruleId=randomUUID();demoDb().prepare("INSERT INTO catalog_price_rules (id,version,scope,target,kopecks,starts,ends,active,author_id,created_at) VALUES (?,?,?,?,?,?,?,1,?,?)").run(ruleId,version,v.scope,v.target,v.kopecks,v.from,v.to,user.id,new Date().toISOString());return rules().find(item=>item.id===ruleId);});
+    if(!dayValid(v.from)||(v.to && (!dayValid(v.to)||v.to<v.from))||(v.scope==="catalog" && v.target!=="*"))return response({error:"invalid"},400);
+    const rule=transact(()=>{if ((v.scope==="section" && !activeIndustry(v.target)) || (v.scope==="lot" && !findProject(v.target))) throw Error("invalid");const existing=rules();const candidate={...v,active:true};if(existing.some(item=>overlaps(item,candidate)))throw Error("overlap");const version=Math.max(0,...existing.map(item=>item.version))+1;const ruleId=randomUUID();demoDb().prepare("INSERT INTO catalog_price_rules (id,version,scope,target,kopecks,starts,ends,active,author_id,created_at) VALUES (?,?,?,?,?,?,?,1,?,?)").run(ruleId,version,v.scope,v.target,v.kopecks,v.from,v.to,user.id,new Date().toISOString());return rules().find(item=>item.id===ruleId);});
     return response({rule});
   }
   if(v.action==="disableRule") {
@@ -82,6 +84,7 @@ export async function POST(request:Request) {
  } catch(error) {
    const message=error instanceof Error ? error.message : "unavailable";
    if(message==="overlap" || message==="changed") return response({error:message},409);
+   if(message==="invalid") return response({error:message},400);
    if(message==="notFound") return response({error:message},404);
    if(message==="invalidBody" || message==="bodyTooLarge")return response({error:"invalid"},message==="bodyTooLarge"?413:400);
    return response({error:"unavailable"},503);

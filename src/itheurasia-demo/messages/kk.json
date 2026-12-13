@@ -93,6 +93,20 @@
     "footerRights": "Барлық құқықтар қорғалған"
   },
   "auth": {
+    "googleSignOutFirst": "Sign out of your current account first.",
+    "googleProfileInvalid": "Your Google name or email does not meet the registration rules. Register with email first, then connect Google.",
+    "googleEmailUnsupported": "Register with email and verify it first, then connect Google.",
+    "googleRegistrationRequired": "No account exists yet. Open registration, choose your role and sign up with Google.",
+    "googleAccountConflict": "This Google identity or your account is already connected to another account.",
+    "googleEmailMismatch": "Your Google email does not match your account email.",
+    "googleLinkRequired": "Sign in to your existing account with email and password, then choose Connect Google. Complete email verification first for a pending registration.",
+    "googleCancelled": "Google sign-in was cancelled.",
+    "googleFailed": "Google sign-in could not be verified. Please try again.",
+    "googleUnavailable": "Google sign-in is not configured yet. Use email and password.",
+    "googleLinkHelp": "Connect after signing in to your account. Your Google email must match your account email.",
+    "googleHelp": "Google verifies your identity. For a new account, open registration and choose your role.",
+    "googleLink": "Connect Google to my account",
+    "googleRegister": "Sign up with Google",
     "protectedLoginHelp": "Сынақ рөлін таңдаңыз. Оператор өз поштасын және бөлек құпиясөзді пайдаланады.",
     "demoLoginHelp": "Рөлді бір рет басып таңдаңыз немесе төмендегі сынақ мекенжайлары үшін EurasiaDemo2026 құпиясөзін енгізіңіз.",
     "demoStorageError": "Серверге қосылу немесе деректерді сақтау мүмкін болмады.",
@@ -101,7 +115,7 @@
     "loginSubtitle": "Тіркелу кезінде көрсеткен деректерді енгізіңіз",
     "registerTitle": "Тіркелу",
     "registerSubtitle": "Рольді таңдап, деректерді толтырыңыз",
-    "google": "Google арқылы кіру",
+    "google": "Sign in with Google",
     "or": "немесе",
     "email": "Email",
     "emailPlaceholder": "you@example.com",
@@ -131,7 +145,6 @@
     "invalidCode": "Дұрыс емес растау коды",
     "accountExists": "Осы emailмен аккаунт бұрыннан бар",
     "registerSuccess": "Аккаунт құрылды. Email растаңыз.",
-    "googleMockNote": "Макетте — нақты Google OAuth жоқ",
     "invalidEmail": "Дұрыс емес email",
     "blockedEmailDomain": "Бір реттік email домендеріне тыйым салынады. Корпоративтік немесе жеке email пайдаланыңыз",
     "roleEmailNotAllowed": "Рольдік адрестерге (info@, admin@, support@ және т.б.) тыйым салынады. Жеке email көрсетіңіз",
@@ -562,5 +575,23 @@
       "structural": "General construction",
       "other": "Other works"
     }
+  },
+  "industryManagement": {
+    "add": "Сала қосу",
+    "edit": "Өңдеу",
+    "archive": "Мұрағаттау",
+    "restore": "Қалпына келтіру",
+    "archived": "Мұрағатта",
+    "archivePrompt": "«{name}» саласын мұрағаттау керек пе? Байланысты жобалар мен ережелер сақталады.",
+    "saved": "Өзгерістер сақталды",
+    "invalid": "Сала идентификаторы мен атауларын тексеріңіз.",
+    "duplicate": "Бұл идентификатор қолданылып жүр.",
+    "conflict": "Жазба өзгерді. Оны қайта ашыңыз.",
+    "unavailable": "Салалар анықтамалығы қолжетімсіз.",
+    "retry": "Қайталау",
+    "loading": "Салалар жүктелуде…",
+    "noIndustries": "Қолжетімді салалар жоқ.",
+    "status": "Жоба күйі",
+    "deleted": "Жойылды"
   }
 }

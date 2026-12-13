@@ -1,13 +1,4 @@
-export type Industry =
-  | "culture"
-  | "trade"
-  | "construction"
-  | "education"
-  | "international"
-  | "it"
-  | "journalism"
-  | "tourism"
-  | "banking";
+export type Industry = string;
 
 export type ProjectStage =
   | "idea"

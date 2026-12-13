@@ -1,4 +1,5 @@
 "use client";
+import { useIndustries } from "@/lib/industries";
 import { useTranslations, useLocale } from "next-intl";
 import { useDemoDeals } from "@/lib/demo-deals";
 import { useDemoProjects } from "@/lib/demo-projects";
@@ -6,7 +7,7 @@ import { Link } from "@/i18n/routing";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { IndustryIcon } from "@/components/ui/industry-icon";
-import { INVESTOR_DEALS, PROJECTS, industryColor } from "@/lib/data";
+import { INVESTOR_DEALS, PROJECTS } from "@/lib/data";
 import { formatMoney, formatDate } from "@/lib/utils";
 import { Download, ArrowUpRight, FileText } from "lucide-react";
 import { useAuth } from "@/lib/auth";
@@ -14,6 +15,7 @@ import { DealStatus } from "@/lib/types";
 
 export default function DealsPage() {
   const t = useTranslations();
+  const { industryColor } = useIndustries();
   const locale = useLocale();
   const { user } = useAuth();
   const myDeals = useDemoDeals(user?.id);

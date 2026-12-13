@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Архитектура и перенос данных</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#142332;background:#f1f5f7}body{max-width:1180px;margin:auto;padding:28px}h1{margin-bottom:5px}p{line-height:1.5}.sub{color:#536678}.diagram{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}.box{background:#fff;border:1px solid #d5e0e5;border-radius:12px;padding:15px;flex:1;min-width:190px}.box strong{display:block;margin-bottom:8px}.box small{color:#536678}select,input{font:inherit;padding:9px;border:1px solid #aebfc8;border-radius:6px;background:white}input{width:min(360px,90%)}.controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.list{display:grid;gap:10px}.item{background:white;border:1px solid #d5e0e5;border-radius:10px;padding:16px}.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.tag{border-radius:20px;padding:4px 10px;font-size:.82rem;background:#e6edf1}.legacy{background:#fff0d6}.shared{background:#e2edff}.separate{background:#dcf4e9}.browser{background:#eee7fa}code{overflow-wrap:anywhere;color:#40576a}details{margin-top:10px}summary{cursor:pointer;color:#285d80}footer{margin-top:22px;color:#536678}
+</style></head><body>
+<h1>Переход с SQLite приложения</h1>
+<p class="sub">Срез исходников · 13 декабря 2026 · <span id="count"></span></p>
+<div class="diagram">
+<div class="box"><strong>Next.js</strong><small>Сессии, права, цены, заявки и почта<br>↓ SQL</small></div>
+<div class="box"><strong>SQLite приложения</strong><small>Проекты, отрасли и данные Next.js<br>↑ SQL</small></div>
+<div class="box"><strong>Python · каталог проектов</strong><small>Alembic управляет частью схемы в той же SQLite</small></div>
+<div class="box"><strong>Python · подряды</strong><small>Отдельная SQLite смет и работ<br>Связь по ID проекта</small></div>
+</div>
+<p>Отключение SQLite приложения требует переноса данных и замены прямых чтений Next.js и Python. Состав целевой базы пока не задан.</p>
+<div class="controls"><label>Статус <select id="filter"><option value="all">Все</option><option value="legacy">В SQLite приложения · Next.js</option><option value="shared">Общая SQLite · Alembic</option><option value="separate">Отдельная база Python</option><option value="browser">Браузер и примеры</option></select></label><label>Поиск <input id="search" type="search" placeholder="Модель или таблица"></label></div>
+<div class="list" id="list"></div><footer>Источник состояния — файл models.json рядом с сервисом. Сведения о развёрнутом сервере требуют отдельной сверки.</footer>
+<script>
+const labels={legacy:"Осталось перенести",shared:"Общая SQLite · Alembic",separate:"Отдельная база",browser:"Браузер / примеры"};
+const list=document.querySelector("#list"),filter=document.querySelector("#filter"),search=document.querySelector("#search"),count=document.querySelector("#count");
+function draw(models){const query=search.value.toLowerCase();const shown=models.filter(m=>(filter.value==="all"||m.status===filter.value)&&[m.name,m.tables,m.dependency].join(" ").toLowerCase().includes(query));count.textContent=shown.length+" блоков";list.replaceChildren();for(const m of shown){const card=document.createElement("article");card.className="item";const top=document.createElement("div");top.className="top";const name=document.createElement("strong");name.textContent=m.name;const tag=document.createElement("span");tag.className="tag "+m.status;tag.textContent=labels[m.status];top.append(name,tag);const location=document.createElement("p");location.textContent=m.store+" · "+m.owner;const tables=document.createElement("code");tables.textContent=m.tables;const dependency=document.createElement("p");dependency.textContent=m.dependency;const detail=document.createElement("details");const summary=document.createElement("summary");summary.textContent="Исходники";const evidence=document.createElement("code");evidence.textContent=m.evidence;detail.append(summary,evidence);card.append(top,location,tables,dependency,detail);list.append(card)}}
+fetch("/models.json").then(r=>{if(!r.ok)throw Error();return r.json()}).then(models=>{filter.addEventListener("change",()=>draw(models));search.addEventListener("input",()=>draw(models));draw(models)}).catch(()=>{list.textContent="Не удалось загрузить models.json"});
+</script></body></html>

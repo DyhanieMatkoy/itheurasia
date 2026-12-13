@@ -1,11 +1,12 @@
 "use client";
+import { useIndustries } from "@/lib/industries";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea, Select } from "@/components/ui/input";
 import { IndustryIcon } from "@/components/ui/industry-icon";
-import { INDUSTRIES, COUNTRIES, STAGES, stageLabel } from "@/lib/data";
+import { COUNTRIES, STAGES, stageLabel } from "@/lib/data";
 import { Suspense, useEffect, useState } from "react";
 import { validateProjectFields, type ProjectTextField, type ProjectTextIssue } from "@/lib/validation";
 import { useSearchParams } from "next/navigation";
@@ -45,6 +46,7 @@ function ProjectWizardRoute() {
 }
 
 function ProjectWizard({ initial }: { initial?: RecordEntry }) {
+  const { industries, industryLabel, error: industryError, loading: industryLoading } = useIndustries();
   const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
@@ -53,7 +55,9 @@ function ProjectWizard({ initial }: { initial?: RecordEntry }) {
   const [revision] = useState(initial?.revision ?? null);
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState<string | null>(null);
-  const [industry, setIndustry] = useState<Industry>(project?.industry ?? "culture");
+  const [selectedIndustry, setIndustry] = useState<Industry>(project?.industry ?? "");
+  const options = industries.filter(item => !item.archived || item.id === project?.industry);
+  const industry = options.some(item => item.id === selectedIndustry) ? selectedIndustry : options[0]?.id ?? "";
   const [country, setCountry] = useState(project?.country ?? "Kazakhstan");
   const [stage, setStage] = useState<ProjectStage>(project?.stage ?? "idea");
   const [name, setName] = useState(project?.name ?? "");
@@ -89,7 +93,7 @@ function ProjectWizard({ initial }: { initial?: RecordEntry }) {
   }, [focusField, step]);
 
   async function save(submit: boolean) {
-    if (!user || busy) return;
+    if (!user || busy || industryLoading || industryError || !industry) return;
     setError("");
     if (submit) {
       setShowTextErrors(true);
@@ -189,8 +193,10 @@ function ProjectWizard({ initial }: { initial?: RecordEntry }) {
             </div>
             <div>
               <Label>{t("founder.wizard.industry")}</Label>
+              {industryError && <p role="alert">{t("industryManagement.unavailable")}</p>}
+              {!industryLoading && !industryError && !options.length && <p role="alert">{t("industryManagement.noIndustries")}</p>}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {INDUSTRIES.map((ind) => (
+                {options.map((ind) => (
                   <button
                     key={ind.id}
                     type="button"
@@ -203,7 +209,7 @@ function ProjectWizard({ initial }: { initial?: RecordEntry }) {
                     )}
                   >
                     <IndustryIcon industry={ind.id} size={13} />
-                    <span className="truncate">{t(`industries.${ind.id}`)}</span>
+                    <span className="truncate">{industryLabel(ind.id)}</span>
                   </button>
                 ))}
               </div>
@@ -311,7 +317,7 @@ function ProjectWizard({ initial }: { initial?: RecordEntry }) {
             <h3 className="text-sm font-medium mb-2">{t("founder.wizard.reviewAndPublish")}</h3>
             <div className="space-y-2 text-sm">
               <ReviewRow label={t("founder.wizard.name")} value={name || "—"} />
-              <ReviewRow label={t("founder.wizard.industry")} value={t(`industries.${industry}`)} />
+              <ReviewRow label={t("founder.wizard.industry")} value={industryLabel(industry)} />
               <ReviewRow label={t("founder.wizard.country")} value={country} />
               <ReviewRow label={t("common.stage")} value={stageLabel(stage, locale)} />
               <ReviewRow label={t("founder.wizard.targetAmount")} value={`$${targetAmount.toLocaleString()}`} />
@@ -339,7 +345,7 @@ function ProjectWizard({ initial }: { initial?: RecordEntry }) {
           >
             ← {t("common.back")}
           </Button>
-          <Button variant="outline" size="md" onClick={() => void save(false)} disabled={busy}>
+          <Button variant="outline" size="md" onClick={() => void save(false)} disabled={busy || industryLoading || industryError || !industry}>
             {t("workflow.saveDraft")}
           </Button>
           {step < 5 ? (
@@ -351,7 +357,7 @@ function ProjectWizard({ initial }: { initial?: RecordEntry }) {
               {t("common.continue")} →
             </Button>
           ) : (
-            <Button variant="primary" size="md" onClick={() => void save(true)} disabled={busy}>
+            <Button variant="primary" size="md" onClick={() => void save(true)} disabled={busy || industryLoading || industryError || !industry}>
               {t("founder.wizard.submit")} →
             </Button>
           )}

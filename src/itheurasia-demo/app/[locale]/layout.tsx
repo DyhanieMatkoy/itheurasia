@@ -1,6 +1,7 @@
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { IndustryProvider } from "@/lib/industries";
 import { setRequestLocale } from "next-intl/server";
 
 export function generateStaticParams() {
@@ -22,7 +23,7 @@ export default async function LocaleLayout({
 
   return (
     <NextIntlClientProvider locale={locale}>
-      {children}
+      <IndustryProvider>{children}</IndustryProvider>
     </NextIntlClientProvider>
   );
 }

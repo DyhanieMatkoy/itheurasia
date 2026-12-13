@@ -93,6 +93,20 @@
     "footerRights": "Усе правы абаронены"
   },
   "auth": {
+    "googleSignOutFirst": "Sign out of your current account first.",
+    "googleProfileInvalid": "Your Google name or email does not meet the registration rules. Register with email first, then connect Google.",
+    "googleEmailUnsupported": "Register with email and verify it first, then connect Google.",
+    "googleRegistrationRequired": "No account exists yet. Open registration, choose your role and sign up with Google.",
+    "googleAccountConflict": "This Google identity or your account is already connected to another account.",
+    "googleEmailMismatch": "Your Google email does not match your account email.",
+    "googleLinkRequired": "Sign in to your existing account with email and password, then choose Connect Google. Complete email verification first for a pending registration.",
+    "googleCancelled": "Google sign-in was cancelled.",
+    "googleFailed": "Google sign-in could not be verified. Please try again.",
+    "googleUnavailable": "Google sign-in is not configured yet. Use email and password.",
+    "googleLinkHelp": "Connect after signing in to your account. Your Google email must match your account email.",
+    "googleHelp": "Google verifies your identity. For a new account, open registration and choose your role.",
+    "googleLink": "Connect Google to my account",
+    "googleRegister": "Sign up with Google",
     "protectedLoginHelp": "Абярыце тэставую ролю. Аператар уваходзіць па сваім адрасе і асобным паролі.",
     "demoLoginHelp": "Абярыце ролю адным націскам або выкарыстоўвайце пароль EurasiaDemo2026 для тэставых адрасоў ніжэй.",
     "demoStorageError": "Не атрымалася звязацца з серверам ці захаваць дадзеныя.",
@@ -101,7 +115,7 @@
     "loginSubtitle": "Увядзіце дадзеныя, указаныя пры рэгістрацыі",
     "registerTitle": "Стварэнне акаўнта",
     "registerSubtitle": "Абярыце ролю і запоўніце дадзеныя",
-    "google": "Увайсці праз Google",
+    "google": "Sign in with Google",
     "or": "ці",
     "email": "Email",
     "emailPlaceholder": "you@example.com",
@@ -131,7 +145,6 @@
     "invalidCode": "Няверны код пацверджання",
     "accountExists": "Акаўнт з такім email ужо існуе",
     "registerSuccess": "Акаўнт створаны. Пацвердзіце e-mail.",
-    "googleMockNote": "У макеце - уваход без рэальнага Google OAuth",
     "invalidEmail": "Некарэктны email",
     "blockedEmailDomain": "Email з аднаразовым даменам забаронены. Выкарыстоўвайце карпаратыўны ці асабісты email",
     "roleEmailNotAllowed": "Рэгістрацыя з ролевым адрасам (info@, admin@, support@ і да т.п.) забаронена. Укажыце асабісты email",
@@ -562,5 +575,23 @@
       "structural": "General construction",
       "other": "Other works"
     }
+  },
+  "industryManagement": {
+    "add": "Дадаць галіну",
+    "edit": "Рэдагаваць",
+    "archive": "У архіў",
+    "restore": "Аднавіць",
+    "archived": "У архіве",
+    "archivePrompt": "Перамясціць галіну «{name}» у архіў? Звязаныя праекты і правілы захаваюцца.",
+    "saved": "Змены захаваны",
+    "invalid": "Праверце ідэнтыфікатар і назвы галіны.",
+    "duplicate": "Гэты ідэнтыфікатар ужо выкарыстоўваецца.",
+    "conflict": "Запіс змяніўся. Адкрыйце яго яшчэ раз.",
+    "unavailable": "Даведнік галін недаступны.",
+    "retry": "Паўтарыць",
+    "loading": "Загрузка галін…",
+    "noIndustries": "Даступных галін няма.",
+    "status": "Статус праекта",
+    "deleted": "Выдалены"
   }
 }

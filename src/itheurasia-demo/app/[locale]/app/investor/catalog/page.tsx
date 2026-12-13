@@ -1,4 +1,5 @@
 "use client";
+import { useIndustries } from "@/lib/industries";
 import { DemoAccess } from "@/components/demo-access";
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -8,10 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { IndustryIcon } from "@/components/ui/industry-icon";
 import {
-  INDUSTRIES,
   STAGES,
   COUNTRIES,
-  industryColor,
   stageLabel,
 } from "@/lib/data";
 import { Industry } from "@/lib/types";
@@ -30,6 +29,7 @@ import {
 export default function CatalogPage() { return <DemoAccess><CatalogContent /></DemoAccess>; }
 function CatalogContent() {
   const t = useTranslations();
+  const { industries, industryLabel } = useIndustries();
   const locale = useLocale();
   const serverCatalog = useServerCatalog();
   const entries = useMemo(() => serverCatalog.projects.map(project => ({project})), [serverCatalog.projects]);
@@ -116,8 +116,8 @@ function CatalogContent() {
                 className="w-full h-10 rounded-lg bg-white/[0.04] border border-white/[0.06] px-3 text-sm outline-none focus:border-mint/30"
               >
                 <option value="all">{t("common.all")}</option>
-                {INDUSTRIES.map((i) => (
-                  <option key={i.id} value={i.id}>{t(`industries.${i.id}`)}</option>
+                {industries.filter(item => !item.archived || entries.some(({project}) => project.industry === item.id)).map((i) => (
+                  <option key={i.id} value={i.id}>{industryLabel(i.id)}</option>
                 ))}
               </select>
             </div>
@@ -164,7 +164,7 @@ function CatalogContent() {
                 <div className="absolute top-3 left-3 flex items-center gap-2">
                   <Badge tone={p.industry as any}>
                     <IndustryIcon industry={p.industry} size={11} />
-                    {t(`industries.${p.industry}`)}
+                    {industryLabel(p.industry)}
                   </Badge>
                 </div>
                 <div className="absolute top-3 right-3">

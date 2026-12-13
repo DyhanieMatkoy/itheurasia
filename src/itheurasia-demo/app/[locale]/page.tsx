@@ -1,4 +1,5 @@
 "use client";
+import { useIndustries } from "@/lib/industries";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { useAuth } from "@/lib/auth";
@@ -7,7 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { IndustryIcon } from "@/components/ui/industry-icon";
-import { INDUSTRIES, PROJECTS } from "@/lib/data";
+import { PROJECTS } from "@/lib/data";
 import { formatMoney } from "@/lib/utils";
 import {
   ArrowRight,
@@ -24,6 +25,7 @@ import {
 
 export default function LandingPage() {
   const t = useTranslations();
+  const { activeIndustries, industryLabel } = useIndustries();
   const { user } = useAuth();
 
   const stats = [
@@ -196,7 +198,7 @@ export default function LandingPage() {
                   <div className="text-sm font-medium mt-0.5">9 направлений</div>
                 </div>
                 <div className="flex -space-x-2">
-                  {INDUSTRIES.map((ind) => (
+                  {activeIndustries.map((ind) => (
                     <div
                       key={ind.id}
                       className="h-7 w-7 rounded-full flex items-center justify-center border border-bg"
@@ -222,7 +224,7 @@ export default function LandingPage() {
         </div>
 
         <div className="bento">
-          {INDUSTRIES.map((ind, i) => (
+          {activeIndustries.map((ind, i) => (
             <Card
               key={ind.id}
               hover
@@ -235,9 +237,9 @@ export default function LandingPage() {
                 >
                   <IndustryIcon industry={ind.id} size={20} />
                 </div>
-                <div className="text-lg font-semibold">{t(`industries.${ind.id}`)}</div>
+                <div className="text-lg font-semibold">{industryLabel(ind.id)}</div>
                 <p className="text-sm text-fg-muted mt-1.5 leading-relaxed">
-                  {t(`industriesDesc.${ind.id}`)}
+                  {t.has(`industriesDesc.${ind.id}`) ? t(`industriesDesc.${ind.id}`) : null}
                 </p>
               </div>
               <div className="mt-4 flex items-center gap-2 text-xs text-fg-dim">
@@ -303,7 +305,7 @@ export default function LandingPage() {
                   <div className="absolute top-3 left-3">
                     <Badge tone={p.industry as any}>
                       <IndustryIcon industry={p.industry} size={11} />
-                      {t(`industries.${p.industry}`)}
+                      {industryLabel(p.industry)}
                     </Badge>
                   </div>
                 </div>

@@ -1,11 +1,12 @@
 "use client";
+import { useIndustries } from "@/lib/industries";
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar } from "@/components/ui/avatar";
 import { IndustryIcon } from "@/components/ui/industry-icon";
-import { ANALYTICS, PROJECTS, INDUSTRIES, industryColor } from "@/lib/data";
+import { ANALYTICS, PROJECTS } from "@/lib/data";
 import { formatMoney } from "@/lib/utils";
 import {
   TrendingUp,
@@ -30,6 +31,7 @@ import {
 
 export default function AdminAnalytics() {
   const t = useTranslations();
+  const { industryLabel, industryColor } = useIndustries();
   const locale = useLocale();
 
   const stats = [
@@ -143,7 +145,7 @@ export default function AdminAnalytics() {
                   dataKey="industry"
                   stroke="#6b7390"
                   fontSize={10}
-                  tickFormatter={(v) => t(`industries.${v}`)}
+                  tickFormatter={(v) => industryLabel(v)}
                   width={100}
                 />
                 <Tooltip

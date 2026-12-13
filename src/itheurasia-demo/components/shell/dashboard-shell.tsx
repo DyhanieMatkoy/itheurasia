@@ -241,6 +241,13 @@ export function DashboardShell({
                   >
                     <User size={14} /> {t("nav.profile")}
                   </Link>
+                  {role !== "admin" && <Link
+                    href="/app/account"
+                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-fg-muted hover:text-fg hover:bg-white/[0.04] transition-colors"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    <ShieldCheck size={14} /> {t("auth.googleLink")}
+                  </Link>}
                   <div className="profile-settings">
                     <LanguageSwitcher inProfile />
                     <ThemeSwitcher />

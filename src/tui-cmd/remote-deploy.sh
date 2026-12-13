@@ -19,6 +19,7 @@ fi
 tar -xzf "$archive" -C "$work"
 image="itheurasia-site:${target}-${sha:0:16}"
 if [[ "$target" == demo ]]; then
+    docker build -t "$image-project-catalog" "$work/project-catalog"
     docker build -f "$work/source/Dockerfile.site" -t "$image" "$work/source"
 else
     docker build -t "$image" "$work/source"

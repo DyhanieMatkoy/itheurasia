@@ -226,7 +226,7 @@ nginx -t && systemctl reload nginx
 
 ## Что НЕ забыть перед запуском
 
-1. **Заменить mock-auth на реальный Google OAuth** — вставить `GOOGLE_CLIENT_ID`/`SECRET` в `.env`, реализовать коллбэк `api/auth/callback/google`. Текущий `lib/auth.tsx` только имитирует вход.
+1. **Настроить Google OAuth** — интеграция реализована локально; настройки, точные callback URI и обязательная проверка с реальным Google описаны в `GOOGLE-OAUTH.md`. До настройки вход Google отключён. Этот документ содержит исторические инструкции развёртывания; актуальный контур `/itheurasia` описан в корневом README.
 
 2. **Подключить настоящую БД** (PostgreSQL + Prisma) — mock-данные в `lib/data.ts` заменить на реальные запросы.
 

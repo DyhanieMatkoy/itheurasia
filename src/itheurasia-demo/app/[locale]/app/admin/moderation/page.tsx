@@ -1,5 +1,6 @@
 "use client";
 
+import { useIndustries } from "@/lib/industries";
 import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Card } from "@/components/ui/card";
@@ -14,6 +15,7 @@ import { reviewDemoProject, useDemoProjectStore, type Decision, type RecordEntry
 
 export default function ModerationPage() {
   const t = useTranslations();
+  const { industryLabel } = useIndustries();
   const locale = useLocale();
   const { user } = useAuth();
   const store = useDemoProjectStore();
@@ -75,7 +77,7 @@ export default function ModerationPage() {
               <article key={p.id} className="space-y-3 rounded-xl border border-white/10 bg-white/[0.03] p-5">
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="mr-auto text-lg font-semibold">{p.name}</h2>
-                  <Badge>{t(`industries.${p.industry}`)}</Badge>
+                  <Badge>{industryLabel(p.industry)}</Badge>
                   <Badge>{stageLabel(p.stage, locale)}</Badge>
                   <Badge>{t("workflow.revision", { version: revision })}</Badge>
                 </div>

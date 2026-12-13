@@ -93,6 +93,20 @@
     "footerRights": "Բոլոր իրավունքները պաշտպանված են"
   },
   "auth": {
+    "googleSignOutFirst": "Sign out of your current account first.",
+    "googleProfileInvalid": "Your Google name or email does not meet the registration rules. Register with email first, then connect Google.",
+    "googleEmailUnsupported": "Register with email and verify it first, then connect Google.",
+    "googleRegistrationRequired": "No account exists yet. Open registration, choose your role and sign up with Google.",
+    "googleAccountConflict": "This Google identity or your account is already connected to another account.",
+    "googleEmailMismatch": "Your Google email does not match your account email.",
+    "googleLinkRequired": "Sign in to your existing account with email and password, then choose Connect Google. Complete email verification first for a pending registration.",
+    "googleCancelled": "Google sign-in was cancelled.",
+    "googleFailed": "Google sign-in could not be verified. Please try again.",
+    "googleUnavailable": "Google sign-in is not configured yet. Use email and password.",
+    "googleLinkHelp": "Connect after signing in to your account. Your Google email must match your account email.",
+    "googleHelp": "Google verifies your identity. For a new account, open registration and choose your role.",
+    "googleLink": "Connect Google to my account",
+    "googleRegister": "Sign up with Google",
     "protectedLoginHelp": "Ընտրեք թեստային դեր: Օպերատորը մուտք է գործում՝ օգտագործելով իր հասցեն և առանձին գաղտնաբառ:",
     "demoLoginHelp": "Ընտրեք դերը մեկ սեղմումով կամ օգտագործեք EurasiaDemo2026 գաղտնաբառը ստորև ներկայացված թեստային հասցեների համար:",
     "demoStorageError": "Չհաջողվեց կապ հաստատել սերվերի հետ կամ պահպանել տվյալները:",
@@ -101,7 +115,7 @@
     "loginSubtitle": "Մուտքագրեք գրանցման ժամանակ նշված տվյալները",
     "registerTitle": "Հաշվի ստեղծում",
     "registerSubtitle": "Ընտրեք դեր և լրացրեք մանրամասները",
-    "google": "Մուտք գործեք Google-ով",
+    "google": "Sign in with Google",
     "or": "կամ",
     "email": "Էլ",
     "emailPlaceholder": "you@example.com",
@@ -131,7 +145,6 @@
     "invalidCode": "Անվավեր հաստատման կոդը",
     "accountExists": "Նույն էլփոստով հաշիվ արդեն գոյություն ունի",
     "registerSuccess": "Հաշիվը ստեղծվել է։ Հաստատեք ձեր էլ.",
-    "googleMockNote": "Դասավորության մեջ՝ մուտք գործեք առանց իրական Google OAuth-ի",
     "invalidEmail": "Սխալ էլ",
     "blockedEmailDomain": "Արգելվում է մեկանգամյա տիրույթով էլ. Օգտագործեք կորպորատիվ կամ անձնական էլ",
     "roleEmailNotAllowed": "Արգելվում է գրանցումը դերի հասցեով (info@, admin@, support@ և այլն): Մուտքագրեք ձեր անձնական էլ",
@@ -562,5 +575,23 @@
       "structural": "General construction",
       "other": "Other works"
     }
+  },
+  "industryManagement": {
+    "add": "Ավելացնել ոլորտ",
+    "edit": "Խմբագրել",
+    "archive": "Արխիվացնել",
+    "restore": "Վերականգնել",
+    "archived": "Արխիվացված",
+    "archivePrompt": "Արխիվացնե՞լ «{name}» ոլորտը։ Կապված նախագծերն ու կանոնները կպահպանվեն։",
+    "saved": "Փոփոխությունները պահպանվել են",
+    "invalid": "Ստուգեք ոլորտի նույնացուցիչն ու անվանումները։",
+    "duplicate": "Այս նույնացուցիչն արդեն օգտագործվում է։",
+    "conflict": "Գրառումը փոխվել է։ Բացեք այն կրկին։",
+    "unavailable": "Ոլորտների ցանկը հասանելի չէ։",
+    "retry": "Կրկին փորձել",
+    "loading": "Ոլորտները բեռնվում են…",
+    "noIndustries": "Հասանելի ոլորտներ չկան։",
+    "status": "Նախագծի կարգավիճակ",
+    "deleted": "Ջնջված"
   }
 }

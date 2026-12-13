@@ -1,0 +1,101 @@
+[
+  {
+    "name": "Проекты",
+    "tables": "demo_projects, demo_project_reviews",
+    "status": "shared",
+    "store": "SQLite приложения",
+    "owner": "Python + Alembic",
+    "dependency": "Next.js напрямую читает проекты в расчёте цен и заявках. Python использует ту же SQLite.",
+    "evidence": "src/project-catalog/database.py; src/project-catalog/main.py; src/itheurasia-demo/lib/server-projects.ts"
+  },
+  {
+    "name": "Отрасли",
+    "tables": "catalog_industries",
+    "status": "shared",
+    "store": "SQLite приложения",
+    "owner": "Python + Alembic",
+    "dependency": "Next.js напрямую проверяет отрасли при создании ценового правила.",
+    "evidence": "src/project-catalog/migrations/versions/0001_project_catalog.py; src/itheurasia-demo/lib/server-projects.ts"
+  },
+  {
+    "name": "Пользователи и доступ",
+    "tables": "demo_users, demo_sessions, demo_pending, contractor_memberships",
+    "status": "shared",
+    "store": "SQLite приложения",
+    "owner": "Next.js · схема Alembic",
+    "dependency": "Схема включена в Alembic 0002. Python проверяет роль по demo_users. Перенести учётные записи, сессии, членство подрядчика и все проверки прав.",
+    "evidence": "src/itheurasia-demo/lib/server-demo-db.ts; src/project-catalog/main.py; src/project-catalog/migrations/versions/0002_application_schema.py"
+  },
+  {
+    "name": "Google OAuth",
+    "tables": "google_identities, google_flows",
+    "status": "shared",
+    "store": "SQLite приложения",
+    "owner": "Next.js · схема Alembic",
+    "dependency": "Схема включена в Alembic 0002. Перенести связи провайдера и состояния OAuth вместе с пользователями.",
+    "evidence": "src/itheurasia-demo/lib/google-oauth.ts; src/project-catalog/migrations/versions/0002_application_schema.py"
+  },
+  {
+    "name": "Подписки, цены и заказы",
+    "tables": "catalog_subscriptions, catalog_price_rules, catalog_orders",
+    "status": "shared",
+    "store": "SQLite приложения",
+    "owner": "Next.js · схема Alembic",
+    "dependency": "Схема включена в Alembic 0002. Перенести правила приоритетов и транзакционные операции вместе со ссылками на пользователей, отрасли и проекты.",
+    "evidence": "src/itheurasia-demo/app/api/demo/monetization/route.ts; src/project-catalog/migrations/versions/0002_application_schema.py"
+  },
+  {
+    "name": "Заявки и переписка инвестора",
+    "tables": "service_requests, request_messages, request_actions, request_status_history",
+    "status": "shared",
+    "store": "SQLite приложения",
+    "owner": "Next.js · схема Alembic",
+    "dependency": "Схема включена в Alembic 0002. Перенести заявки, сообщения, историю и идемпотентность, сохранив ссылки на проекты и участников.",
+    "evidence": "src/itheurasia-demo/app/api/demo/requests/route.ts; src/project-catalog/migrations/versions/0002_application_schema.py"
+  },
+  {
+    "name": "Почтовая очередь и подтверждения",
+    "tables": "app_mail, app_email_challenges",
+    "status": "shared",
+    "store": "SQLite приложения",
+    "owner": "Next.js · схема Alembic",
+    "dependency": "Схема включена в Alembic 0002. Перенести очередь, повторы и подтверждения вместе с привязкой к сессиям регистрации.",
+    "evidence": "src/itheurasia-demo/lib/server-demo-db.ts; src/itheurasia-demo/lib/app-mail-worker.ts; src/project-catalog/migrations/versions/0002_application_schema.py"
+  },
+  {
+    "name": "Служебные миграции",
+    "tables": "app_migrations",
+    "status": "shared",
+    "store": "SQLite приложения",
+    "owner": "Next.js · схема Alembic",
+    "dependency": "Схема включена в Alembic 0002. Учесть уже применённые преобразования при переходе и убрать зависимость текущего запуска от таблицы.",
+    "evidence": "src/itheurasia-demo/lib/server-demo-db.ts; src/project-catalog/migrations/versions/0002_application_schema.py"
+  },
+  {
+    "name": "Сметы, работы и спецификации",
+    "tables": "estimate_documents, estimate_works, work_specifications",
+    "status": "separate",
+    "store": "Отдельная SQLite подрядов",
+    "owner": "Python + SQLAlchemy + Alembic",
+    "dependency": "Уже в отдельной базе. Связь с проектом по project_id, доступ и опубликованность проверяет Next.js.",
+    "evidence": "src/work-catalog/models.py; src/itheurasia-demo/app/api/demo/work-catalog/route.ts"
+  },
+  {
+    "name": "Инвестиционные заявки и чат фаундера",
+    "tables": "localStorage",
+    "status": "browser",
+    "store": "Браузер",
+    "owner": "Клиент Next.js",
+    "dependency": "Определить серверные модели и перенос данных браузера, если эти сценарии должны быть общими между устройствами.",
+    "evidence": "src/itheurasia-demo/lib/demo-deals.ts; src/itheurasia-demo/lib/demo-chat.ts"
+  },
+  {
+    "name": "Демонстрационные данные и аналитика",
+    "tables": "PROJECTS, ANALYTICS, TRANSACTIONS и другие константы",
+    "status": "browser",
+    "store": "Клиентский код",
+    "owner": "Next.js",
+    "dependency": "Проверить экраны и заменить демонстрационные источники данными сервера, где требуется актуальность.",
+    "evidence": "src/itheurasia-demo/lib/data.ts; src/itheurasia-demo/lib/demo-projects.ts"
+  }
+]

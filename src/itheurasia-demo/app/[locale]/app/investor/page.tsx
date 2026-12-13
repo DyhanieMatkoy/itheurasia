@@ -1,4 +1,5 @@
 "use client";
+import { useIndustries } from "@/lib/industries";
 import { useTranslations, useLocale } from "next-intl";
 import { useDemoDeals } from "@/lib/demo-deals";
 import { useDemoProjects } from "@/lib/demo-projects";
@@ -11,8 +12,6 @@ import { IndustryIcon } from "@/components/ui/industry-icon";
 import {
   INVESTOR_DEALS,
   PROJECTS,
-  INDUSTRIES,
-  industryColor,
 } from "@/lib/data";
 import { formatMoney, pct } from "@/lib/utils";
 import { useAuth } from "@/lib/auth";
@@ -35,6 +34,7 @@ import {
 
 export default function InvestorPortfolio() {
   const t = useTranslations();
+  const { industries, industryLabel, industryColor } = useIndustries();
   const locale = useLocale();
   const { user } = useAuth();
 
@@ -44,13 +44,13 @@ export default function InvestorPortfolio() {
   const activeDeals = myDeals.filter((d) => d.status === "escrow" || d.status === "completed").length;
   const pendingKyc = 0;
 
-  const byIndustry = INDUSTRIES.map((ind) => {
+  const byIndustry = industries.map((ind) => {
     const dealsInInd = myDeals.filter((d) => {
       const p = projects.find((p) => p.id === d.projectId) ?? d.projectSnapshot;
       return p?.industry === ind.id;
     });
     return {
-      name: t(`industries.${ind.id}`),
+      name: industryLabel(ind.id),
       value: dealsInInd.reduce((s, d) => s + d.amount, 0),
       color: ind.color,
     };
@@ -265,7 +265,7 @@ export default function InvestorPortfolio() {
                     <td className="px-3 py-3">
                       {p ? <Badge tone={p.industry as any}>
                         <IndustryIcon industry={p.industry} size={10} />
-                        {t(`industries.${p.industry}`)}
+                        {industryLabel(p.industry)}
                       </Badge> : "—"}
                     </td>
                     <td className="px-3 py-3 text-right font-mono">{formatMoney(d.amount)}</td>

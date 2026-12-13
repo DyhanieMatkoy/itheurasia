@@ -93,6 +93,20 @@
     "footerRights": "All rights reserved"
   },
   "auth": {
+    "googleSignOutFirst": "Sign out of your current account first.",
+    "googleProfileInvalid": "Your Google name or email does not meet the registration rules. Register with email first, then connect Google.",
+    "googleEmailUnsupported": "Register with email and verify it first, then connect Google.",
+    "googleRegistrationRequired": "No account exists yet. Open registration, choose your role and sign up with Google.",
+    "googleAccountConflict": "This Google identity or your account is already connected to another account.",
+    "googleEmailMismatch": "Your Google email does not match your account email.",
+    "googleLinkRequired": "Sign in to your existing account with email and password, then choose Connect Google. Complete email verification first for a pending registration.",
+    "googleCancelled": "Google sign-in was cancelled.",
+    "googleFailed": "Google sign-in could not be verified. Please try again.",
+    "googleUnavailable": "Google sign-in is not configured yet. Use email and password.",
+    "googleLinkHelp": "Connect after signing in to your account. Your Google email must match your account email.",
+    "googleHelp": "Google verifies your identity. For a new account, open registration and choose your role.",
+    "googleLink": "Connect Google to my account",
+    "googleRegister": "Sign up with Google",
     "protectedLoginHelp": "Select a test role. Оператор бо истифода аз суроғаи худ ва пароли алоҳида ворид мешавад.",
     "demoLoginHelp": "Бо як клик нақшро интихоб кунед ё пароли EurasiaDemo2026-ро барои суроғаҳои санҷишии зер истифода баред.",
     "demoStorageError": "Бо сервер тамос гирифтан ё захира кардани маълумот муяссар нашуд.",
@@ -101,7 +115,7 @@
     "loginSubtitle": "Маълумоти ҳангоми бақайдгирӣ муайяншударо ворид кунед",
     "registerTitle": "Account creation",
     "registerSubtitle": "Нақшро интихоб кунед ва тафсилотро пур кунед",
-    "google": "Login with Google",
+    "google": "Sign in with Google",
     "or": "ё",
     "email": "Почтаи электронӣ",
     "emailPlaceholder": "you@example.com",
@@ -131,7 +145,6 @@
     "invalidCode": "Рамзи тасдиқи нодуруст",
     "accountExists": "Ҳисоб бо ҳамон почтаи электронӣ аллакай вуҷуд дорад",
     "registerSuccess": "Ҳисоб сохта шудааст. Почтаи электронии худро тасдиқ кунед.",
-    "googleMockNote": "Дар тарҳ - бе Google OAuth воқеӣ ворид шавед",
     "invalidEmail": "Почтаи электронӣ нодуруст",
     "blockedEmailDomain": "Почтаи электронӣ бо домени яквақта манъ аст. Истифода аз почтаи корпоративӣ ё шахсӣ",
     "roleEmailNotAllowed": "Бақайдгирӣ бо суроғаи нақш (info@, admin@, support@, ва ғ.) манъ аст. Имейли шахсии худро ворид кунед",
@@ -562,5 +575,23 @@
       "structural": "General construction",
       "other": "Other works"
     }
+  },
+  "industryManagement": {
+    "add": "Иловаи соҳа",
+    "edit": "Таҳрир",
+    "archive": "Бойгонӣ кардан",
+    "restore": "Барқарор кардан",
+    "archived": "Дар бойгонӣ",
+    "archivePrompt": "Соҳаи «{name}» ба бойгонӣ гузарад? Лоиҳаҳо ва қоидаҳои алоқаманд нигоҳ дошта мешаванд.",
+    "saved": "Тағйирот сабт шуд",
+    "invalid": "Рамз ва номҳои соҳаро санҷед.",
+    "duplicate": "Ин рамз аллакай истифода мешавад.",
+    "conflict": "Сабт тағйир ёфт. Онро аз нав кушоед.",
+    "unavailable": "Феҳристи соҳаҳо дастрас нест.",
+    "retry": "Аз нав кӯшиш кардан",
+    "loading": "Соҳаҳо бор мешаванд…",
+    "noIndustries": "Соҳаи дастрас нест.",
+    "status": "Вазъи лоиҳа",
+    "deleted": "Ҳазфшуда"
   }
 }

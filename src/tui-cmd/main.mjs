@@ -5,6 +5,7 @@ import { createServer } from "node:net";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createInterface } from "node:readline/promises";
+import { startTestProjectCatalog } from "../test-project-catalog-server.mjs";
 import { setTimeout as delay } from "node:timers/promises";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -12,7 +13,7 @@ const src = join(root, "src");
 const node = process.execPath;
 const npmCli = process.env.ITHEURASIA_NPM_CLI || join(process.env.APPDATA || "", "npm", "node_modules", "npm", "bin", "npm-cli.js");
 const taskRoot = join(src, ".tui-cmd");
-const defaultHost = "kassir@abis";
+const defaultHost = "kassir@192.168.0.39";
 const names = { demo: "Приложение /itheurasia", pilot: "Рабочий пилот /itheurasia" };
 const specs = {
   demo: { dir: "itheurasia-demo", port: 3412, route: "/itheurasia-demo/login", activation: "tui-cmd/activate-app.sh" },
@@ -36,6 +37,7 @@ function plan(target, host) {
   console.log(`Исходники: ${join(src, specs[target].dir)}`);
   console.log(`Сборка: изолированная копия в ${taskRoot}; npm ci; next build`);
   console.log(`Проверка: отдельный процесс 127.0.0.1:${specs[target].port}, тестовая база/аккаунты`);
+  if (target === "demo") console.log("Каталог проектов: FastAPI и Alembic на томе приложения /itheurasia.");
   console.log(`Архив с SHA-256 и скриптом отката; SSH: ${host || "<указать пользователя и сервер>"}`);
   console.log(target === "demo" ? "Публикация на /itheurasia; контейнер и база пилота сохраняются для отката." : "При deploy: загрузка архива, проверка SHA-256, docker build на сервере, активация со smoke-проверкой и откатом.");
   console.log(target === "demo" ? "Маршрут Caddy переключается на новое приложение; SMTP и база пилота не меняются." : "SMTP-конфигурация и база пилота сохраняются.");
@@ -76,7 +78,18 @@ async function prepare(target) {
   }
   writeFileSync(join(dir, "activate.sh"), readFileSync(join(src, spec.activation), "utf8").replace(/\r\n/g, "\n"));
   const archive = join(dir, `${label}.tar.gz`);
-  run("tar.exe", ["-czf", archive, "-C", dir, "source", "activate.sh"]);
+  const archiveEntries = ["source", "activate.sh"];
+  const projectCatalogSource = join(dir, "project-catalog");
+  if (target === "demo") {
+    mkdirSync(projectCatalogSource);
+    for (const name of ["Dockerfile", "requirements.txt", "alembic.ini", "database.py", "main.py", "migrations"]) {
+      cpSync(join(src, "project-catalog", name), join(projectCatalogSource, name), {
+        recursive: true, filter: path => !path.split(/[\\/]/).includes("__pycache__"),
+      });
+    }
+    archiveEntries.push("project-catalog");
+  }
+  run("tar.exe", ["-czf", archive, "-C", dir, ...archiveEntries]);
   const sha = digest(archive);
   const env = { ...process.env, PATH: `${dirname(node)}${process.platform === "win32" ? ";" : ":"}${process.env.PATH || ""}`, NEXT_TELEMETRY_DISABLED: "1" };
   console.log(`Архив: ${archive}\nSHA-256: ${sha}`);
@@ -97,17 +110,19 @@ async function prepare(target) {
     testEnv.ITHEURASIA_MONETIZATION_TEST_DIR = join(dir, "server-monetization-test");
     testEnv.ITHEURASIA_PUBLICATION_TEST_DIR = join(dir, "server-publication-test");
   }
+  const catalogue = target === "demo" ? await startTestProjectCatalog(testEnv.ITHEURASIA_DEMO_DB_PATH, projectCatalogSource) : undefined;
+  if (catalogue) testEnv.ITHEURASIA_PROJECT_CATALOG_URL = catalogue.url;
   const server = spawn(node, ["server.js"], { cwd: standalone, env: testEnv, stdio: ["ignore", "ignore", "pipe"], windowsHide: true });
   let errors=""; server.stderr.on("data", chunk => { errors = (errors + chunk.toString()).slice(-4000); });
   try {
     await waitReady(base + spec.route, server);
     if (target === "demo") {
-      for (const name of ["check-protected-demo.mjs", "check-demo-pricing.mjs", "check-itheurasia-demo.mjs", "check-demo-monetization.mjs", "check-project-workflow.mjs", "check-project-validation.mjs", "check-server-requests.mjs", "check-server-monetization.mjs", "check-server-publication.mjs"]) run(node, [join(src, name)], { env: testEnv });
+      for (const name of ["check-google-oauth.cjs", "check-protected-demo.mjs", "check-demo-pricing.mjs", "check-itheurasia-demo.mjs", "check-demo-monetization.mjs", "check-project-catalog.mjs", "check-project-workflow.mjs", "check-project-validation.mjs", "check-server-requests.mjs", "check-server-monetization.mjs", "check-server-publication.mjs"]) run(node, [join(src, name)], { env: testEnv });
     } else {
       run(node, [join(src, "check-pilot.mjs")], { env: testEnv });
     }
   } catch (error) { if (errors) console.error(errors); throw error; }
-  finally { await stopChild(server); }
+  finally { try { await stopChild(server); } finally { await catalogue?.stop(); } }
   if (digest(archive) !== sha) throw new Error("Архив изменился после сборки");
   writeFileSync(join(dir, "verified.json"), JSON.stringify({ target, archive, sha256: sha, testedAt: new Date().toISOString() }, null, 2));
   console.log("Сборка и проверки завершены; работающий локальный стенд не перезапускался.");

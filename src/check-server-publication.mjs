@@ -1,3 +1,4 @@
+import { startTestProjectCatalog } from "./test-project-catalog-server.mjs";
 import assert from "node:assert/strict";
 import {randomUUID} from "node:crypto";
 import {spawn} from "node:child_process";
@@ -11,7 +12,7 @@ import {chromium} from "./local-runtime/node_modules/playwright/index.mjs";
 const src=dirname(fileURLToPath(import.meta.url));const standalone=process.env.ITHEURASIA_TEST_STANDALONE||join(src,"itheurasia-demo/.next/standalone");
 const dir=resolve(process.env.ITHEURASIA_PUBLICATION_TEST_DIR||join(src,".tui-cmd","publication-tests",randomUUID()));mkdirSync(dir,{recursive:true});
 const dbPath=join(dir,"demo.sqlite"),origin="http://127.0.0.1:3414",root=origin+"/itheurasia-demo",auth=root+"/api/demo/auth",projects=root+"/api/demo/projects",money=root+"/api/demo/monetization",requests=root+"/api/demo/requests";
-const env={...process.env,ITHEURASIA_SERVER_DEMO:"1",ITHEURASIA_DEMO_DB_PATH:dbPath,HOSTNAME:"127.0.0.1",PORT:"3414",NODE_ENV:"production"};let server;
+const env={...process.env,ITHEURASIA_SERVER_DEMO:"1",ITHEURASIA_DEMO_DB_PATH:dbPath,HOSTNAME:"127.0.0.1",PORT:"3414",NODE_ENV:"production"};let server, projectCatalog;
 async function start(){await new Promise((ok,fail)=>{const s=createServer();s.once("error",fail);s.listen(3414,"127.0.0.1",()=>s.close(ok));});server=spawn(process.execPath,["server.js"],{cwd:standalone,env,stdio:"ignore",windowsHide:true});for(let i=0;i<80;i++){if(server.exitCode!==null)throw Error("server exited");try{if((await fetch(root+"/login")).ok)return;}catch{}await delay(250);}throw Error("server unavailable");}
 async function stop(){if(!server||server.exitCode!==null||server.signalCode!==null)return;const done=new Promise(ok=>server.once("exit",ok));server.kill();await Promise.race([done,delay(5000)]);if(server.exitCode===null&&server.signalCode===null)throw Error("server did not stop");}
 const browser=await chromium.launch({executablePath:process.env.ITHEURASIA_TEST_CHROMIUM});
@@ -20,6 +21,7 @@ async function post(context,url,body){return context.request.post(url,{headers:{
 async function register(context,role){const email=`publication-${randomUUID()}@example.invalid`,password="PilotDemo286351";let r=await post(context,auth,{action:"register",name:"Demo Participant",email,password,confirm:password,role});assert.equal(r.status(),200);r=await post(context,auth,{action:"verify",code:"123456"});assert.equal(r.status(),200);return (await r.json()).user;}
 const future=new Date(Date.now()+60*86400_000).toISOString().slice(0,10);
 try{
+ projectCatalog = await startTestProjectCatalog(env.ITHEURASIA_DEMO_DB_PATH); env.ITHEURASIA_PROJECT_CATALOG_URL = projectCatalog.url;
  await start();const founder=await ctx(),admin=await ctx(),investor=await ctx(),other=await ctx(),guest=await ctx();const owner=await register(founder,"founder");await register(investor,"investor");await register(other,"founder");assert.equal((await post(admin,auth,{action:"preset",role:"admin"})).status(),200);assert.equal((await post(investor,money,{action:"trial"})).status(),200);
  const page=await founder.newPage();page.setDefaultTimeout(15000);await page.goto(root+"/en/app/founder");
  await page.evaluate(()=>localStorage.setItem("itheurasia-demo-projects-v1",JSON.stringify({"legacy-only":{project:{id:"legacy-only",name:"Untrusted legacy project"}}})));
@@ -58,4 +60,4 @@ try{
  await inv.goto(root+"/en/app/investor/deals");await inv.getByText("Three Browser Project Revised",{exact:true}).waitFor();await inv.goto(root+"/en/app/investor");await inv.getByText("Three Browser Project Revised",{exact:true}).first().waitFor();
  const all=(await (await admin.request.get(projects)).json()).entries;assert.ok(all.some(item=>item.project.id===rejectedId&&item.deletedAt&&item.reviews[0].reason==="Not suitable"));const db=new DatabaseSync(dbPath);assert.equal(db.prepare("SELECT COUNT(*) AS n FROM catalog_orders WHERE project_id=?").get(id).n,1);db.close();
  console.log("Three-browser publication, revision, authorization, price order, request, restart and soft deletion passed");
-}finally{await browser.close();await stop();}
+}finally{await browser.close();try { await stop(); } finally { await projectCatalog?.stop(); }}
