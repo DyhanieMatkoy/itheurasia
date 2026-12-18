@@ -6,11 +6,24 @@ import { workCatalog } from "@/lib/work-catalog";
 type Line = {id:string;name:string;city:string;workType:string;quantity:number;unit:string;closed:boolean;
   resources:{type:string;name:string;quantity:number;unit:string;cost:number}[]};
 type Attached = {id:string;title:string;kind:string;number:string;date:string;lines:Line[]};
+export function formatDetail(detail: unknown): string {
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail)) return detail.map(formatDetail).filter(Boolean).join("; ");
+  if (detail && typeof detail === "object") {
+    const row = detail as {field?: unknown; message?: unknown; msg?: unknown};
+    const message = typeof row.message === "string" ? row.message : typeof row.msg === "string" ? row.msg : "";
+    return typeof row.field === "string" && message ? `${row.field}: ${message}` : message;
+  }
+  return "";
+}
 const workTypes = ["finishing","electrical","plumbing","structural","other"];
 
 export function ProjectWorkPlan({projectId, published}:{projectId:string;published:boolean}) {
   const t = useTranslations("workCatalog");
-  const [documents,setDocuments] = useState<Attached[]>();
+  const industry = useTranslations("industryManagement");
+  const [loaded,setLoaded] = useState<{projectId:string; documents:Attached[]}>();
+  const documents = loaded?.projectId === projectId ? loaded.documents : undefined;
+  const [loadError,setLoadError] = useState(false);
   const [error,setError] = useState("");
   const [busy,setBusy] = useState(false);
   const [revision,setRevision] = useState(0);
@@ -20,8 +33,8 @@ export function ProjectWorkPlan({projectId, published}:{projectId:string;publish
     const params = new URLSearchParams({projectId});
     fetch(`${workCatalog}?${params}`,{cache:"no-store",signal:controller.signal})
       .then(response => {if (!response.ok) throw new Error(); return response.json();})
-      .then(data => setDocuments(data.documents))
-      .catch(() => {if (!controller.signal.aborted) setError("error");});
+      .then(data => {if (!controller.signal.aborted) {setLoaded({projectId, documents:data.documents}); setLoadError(false);}})
+      .catch(() => {if (!controller.signal.aborted) setLoadError(true);});
     return () => controller.abort();
   }, [projectId,revision]);
 
@@ -32,8 +45,8 @@ export function ProjectWorkPlan({projectId, published}:{projectId:string;publish
       const response = await fetch(workCatalog,{method:"POST",headers:{"content-type":"application/json"},
         body:JSON.stringify({projectId,...change})});
       if (!response.ok) {
-        const result = await response.json();
-        const detail = result.detail?.map((row:{field:string;message:string})=>`${row.field}: ${row.message}`).join("; ");
+        const result = await response.json().catch(() => ({}));
+        const detail = formatDetail(result.detail);
         setError(detail || (response.status === 413 ? "tooLarge" : "error"));
         return false;
       }
@@ -77,7 +90,8 @@ export function ProjectWorkPlan({projectId, published}:{projectId:string;publish
       }}/>
     </label>
     {error && <p className="text-rose" role="alert">{["error","tooLarge","invalidJson"].includes(error) ? t(error) : error}</p>}
-    {!documents && !error && <p>{t("loading")}</p>}
+    {loadError && <p role="alert">{t("error")} <button type="button" className="underline" onClick={() => {setLoadError(false); setRevision(value => value + 1);}}>{industry("retry")}</button></p>}
+    {!documents && !loadError && <p>{t("loading")}</p>}
     {documents?.map(document => <article key={document.id} className="border-t border-white/15 pt-3">
       <h3 className="font-semibold">{document.title}</h3>
       <p className="text-sm text-fg-muted">{t(document.kind)} · {document.number} {document.date}</p>

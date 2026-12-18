@@ -23,7 +23,9 @@ export default async function LocaleLayout({
 
   return (
     <NextIntlClientProvider locale={locale}>
-      <IndustryProvider>{children}</IndustryProvider>
+      <div lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className="flex flex-1 flex-col">
+        <IndustryProvider>{children}</IndustryProvider>
+      </div>
     </NextIntlClientProvider>
   );
 }

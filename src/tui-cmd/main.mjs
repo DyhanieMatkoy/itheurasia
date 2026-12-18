@@ -117,7 +117,9 @@ async function prepare(target) {
   try {
     await waitReady(base + spec.route, server);
     if (target === "demo") {
-      for (const name of ["check-google-oauth.cjs", "check-protected-demo.mjs", "check-demo-pricing.mjs", "check-itheurasia-demo.mjs", "check-demo-monetization.mjs", "check-project-catalog.mjs", "check-project-workflow.mjs", "check-project-validation.mjs", "check-server-requests.mjs", "check-server-monetization.mjs", "check-server-publication.mjs"]) run(node, [join(src, name)], { env: testEnv });
+      run(testEnv.ITHEURASIA_PYTHON || "python", [join(src, "check-shared-project-storage.py")], { env: testEnv });
+      run(testEnv.ITHEURASIA_PYTHON || "python", [join(src, "check-document-import.py")], { env: testEnv });
+      for (const name of ["check-attachments.cjs", "check-attachments-http.mjs", "check-email-company.cjs", "check-google-oauth.cjs", "check-protected-demo.mjs", "check-demo-pricing.mjs", "check-itheurasia-demo.mjs", "check-demo-monetization.mjs", "check-project-catalog.mjs", "check-project-workflow.mjs", "check-project-validation.mjs", "check-server-requests.mjs", "check-server-monetization.mjs", "check-server-publication.mjs"]) run(node, [join(src, name)], { env: testEnv });
     } else {
       run(node, [join(src, "check-pilot.mjs")], { env: testEnv });
     }

@@ -1,4 +1,5 @@
 "use client";
+import { Attachments } from "@/components/attachments";
 import { useIndustries } from "@/lib/industries";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
@@ -10,7 +11,7 @@ import { COUNTRIES, STAGES, stageLabel } from "@/lib/data";
 import { Suspense, useEffect, useState } from "react";
 import { validateProjectFields, type ProjectTextField, type ProjectTextIssue } from "@/lib/validation";
 import { useSearchParams } from "next/navigation";
-import { Check, ArrowLeft, FileText, CheckCircle2 } from "lucide-react";
+import { Check, ArrowLeft, CheckCircle2 } from "lucide-react";
 import { Industry, ProjectStage } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth";
@@ -42,10 +43,10 @@ function ProjectWizardRoute() {
   if (id && (!entry || !canEdit(entry.project.status))) {
     return <p role="status">{t("common.noData")} <Link href="/app/founder">{t("founder.nav.projects")}</Link></p>;
   }
-  return <ProjectWizard key={id ?? "new"} initial={entry} />;
+  return <ProjectWizard key={id ?? "new"} initial={entry} initialStep={search.get("step") === "4" ? 4 : 1} />;
 }
 
-function ProjectWizard({ initial }: { initial?: RecordEntry }) {
+function ProjectWizard({ initial, initialStep }: { initial?: RecordEntry; initialStep: number }) {
   const { industries, industryLabel, error: industryError, loading: industryLoading } = useIndustries();
   const t = useTranslations();
   const locale = useLocale();
@@ -53,7 +54,7 @@ function ProjectWizard({ initial }: { initial?: RecordEntry }) {
   const { user } = useAuth();
   const project = initial?.project;
   const [revision] = useState(initial?.revision ?? null);
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState(initialStep);
   const [submitted, setSubmitted] = useState<string | null>(null);
   const [selectedIndustry, setIndustry] = useState<Industry>(project?.industry ?? "");
   const options = industries.filter(item => !item.archived || item.id === project?.industry);
@@ -106,7 +107,8 @@ function ProjectWizard({ initial }: { initial?: RecordEntry }) {
         name, industry, country, stage, shortDesc, longDesc, pitchDeckUrl: deck,
         targetAmount, minTicket, equityOffered: equity, roundCloseDate: closeDate,
       }, submit);
-      if (submit && !project) setSubmitted(id);
+      if (!submit && !project && step === 4) router.push(`/app/founder/projects/new?project=${id}&step=4`);
+      else if (submit && !project) setSubmitted(id);
       else router.push(`/app/founder/projects/${id}`);
     } catch (reason) {
       const message = reason instanceof Error ? reason.message : "";
@@ -305,10 +307,7 @@ function ProjectWizard({ initial }: { initial?: RecordEntry }) {
         {step === 4 && (
           <div className="space-y-3 animate-fade-in">
             <Label>{t("founder.wizard.uploadDocs")}</Label>
-            <div className="border-2 border-dashed border-white/[0.1] rounded-xl p-8 text-center">
-              <FileText className="mx-auto text-fg-muted mb-2" size={24} />
-              <div className="text-sm text-fg-muted">{t("workflow.documentsLater")}</div>
-            </div>
+            {project ? <Attachments projectId={project.id} /> : <p className="text-sm text-fg-muted">{t("attachments.saveFirst")}</p>}
           </div>
         )}
 

@@ -13,9 +13,9 @@ import {
   COUNTRIES,
   stageLabel,
 } from "@/lib/data";
-import { Industry } from "@/lib/types";
+import { useSearchParams } from "next/navigation";
 import { localizedText, formatMoney, pct } from "@/lib/utils";
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import { useServerCatalog } from "@/lib/demo-monetization";
 import {
   Search,
@@ -26,7 +26,7 @@ import {
   X,
 } from "lucide-react";
 
-export default function CatalogPage() { return <DemoAccess><CatalogContent /></DemoAccess>; }
+export default function CatalogPage() { return <DemoAccess><Suspense fallback={null}><CatalogContent /></Suspense></DemoAccess>; }
 function CatalogContent() {
   const t = useTranslations();
   const { industries, industryLabel } = useIndustries();
@@ -35,10 +35,17 @@ function CatalogContent() {
   const entries = useMemo(() => serverCatalog.projects.map(project => ({project})), [serverCatalog.projects]);
 
   const [search, setSearch] = useState("");
-  const [industry, setIndustry] = useState<Industry | "all">("all");
+  const industry = useSearchParams().get("industry") || "all";
+
+  function setIndustry(value: string) {
+    const url = new URL(window.location.href);
+    if (value === "all") url.searchParams.delete("industry");
+    else url.searchParams.set("industry", value);
+    window.history.replaceState(null, "", url);
+  }
   const [country, setCountry] = useState("all");
   const [stage, setStage] = useState("all");
-  const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters] = useState(industry !== "all");
 
   const filtered = useMemo(() => {
     return entries.map(({ project }) => project).filter((p) => {
@@ -112,7 +119,7 @@ function CatalogContent() {
               <label className="text-xs text-fg-dim mb-1.5 block">{t("common.industry")}</label>
               <select
                 value={industry}
-                onChange={(e) => setIndustry(e.target.value as any)}
+                onChange={(e) => setIndustry(e.target.value)}
                 className="w-full h-10 rounded-lg bg-white/[0.04] border border-white/[0.06] px-3 text-sm outline-none focus:border-mint/30"
               >
                 <option value="all">{t("common.all")}</option>

@@ -67,17 +67,9 @@
     "banking": "Eskrov xizmatlari, akkreditivlar, bank kafolatlari, hisob-kitob xizmatlari, valyuta nazorati"
   },
   "landing": {
-    "heroBadge": "Yevroosiyo investitsiya loyihalari platformasi",
-    "heroTitle": "Yevroosiyo kelajagiga sarmoya kiriting",
-    "heroSubtitle": "“Yevroosiyo” xalqaro savdo uyi loyihalari bozori – investorlarni to‘qqizta asosiy sohalar: madaniyat, savdo, qurilish, ta’lim, xalqaro aloqalar, IT, jurnalistika, turizm va bank faoliyatini qo‘llab-quvvatlash bo‘yicha ta’sischilar bilan bog‘laydi.",
+    "heroTitle": "«Yevrosiyo» xalqaro savdo uyi bilan birga kelajakka sarmoya kiriting",
     "ctaInvestor": "Investorga aylaning",
     "ctaFounder": "Loyihani joylashtirish",
-    "statsProjects": "Faol loyihalar",
-    "statsInvestors": "Investorlar",
-    "statsCapital": "Investitsiyalar hajmi",
-    "statsCountries": "Ishtirokchi davlatlar",
-    "industriesTitle": "To'qqizta sanoat - bitta platforma",
-    "industriesSubtitle": "Kinodan ITgacha - sizga tanish bo'lgan domenlardagi loyihalarni tanlang",
     "howTitle": "Bu qanday ishlaydi",
     "step1Title": "Ro'yxatdan o'tish va KYC",
     "step1Desc": "Google yoki elektron pochta orqali tizimga kiring, shaxsingizni tasdiqlang",
@@ -90,7 +82,11 @@
     "footerAbout": "Platforma haqida",
     "footerLegal": "Hujjatlar",
     "footerContact": "Kontaktlar",
-    "footerRights": "Barcha huquqlar himoyalangan"
+    "footerRights": "Barcha huquqlar himoyalangan",
+    "terms": "Foydalanish shartlari",
+    "privacy": "Maxfiylik siyosati",
+    "risks": "Xatarlar haqida",
+    "allProjects": "Barcha loyihalar"
   },
   "auth": {
     "googleSignOutFirst": "Sign out of your current account first.",

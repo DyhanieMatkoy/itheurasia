@@ -67,17 +67,9 @@
     "banking": "托管服务、信用证、银行保函、结算服务、外汇管制"
   },
   "landing": {
-    "heroBadge": "欧亚投资平台",
-    "heroTitle": "投资欧亚的未来",
-    "heroSubtitle": "欧亚国际贸易中心的项目市场，在九大核心行业连接投资者与创业者：文化、贸易、建筑、教育、国际关系、IT、新闻业、旅游与银行服务。",
+    "heroTitle": "与欧亚国际贸易公司携手投资未来",
     "ctaInvestor": "成为投资者",
     "ctaFounder": "发布项目",
-    "statsProjects": "活跃项目",
-    "statsInvestors": "投资者",
-    "statsCapital": "投资总额",
-    "statsCountries": "参与国家",
-    "industriesTitle": "九大行业 — 一个平台",
-    "industriesSubtitle": "从电影到 IT — 选择您熟悉的领域项目",
     "howTitle": "工作流程",
     "step1Title": "注册与 KYC",
     "step1Desc": "使用 Google 或邮箱登录，完成身份验证",
@@ -90,7 +82,11 @@
     "footerAbout": "关于平台",
     "footerLegal": "文件",
     "footerContact": "联系",
-    "footerRights": "版权所有"
+    "footerRights": "版权所有",
+    "terms": "服务条款",
+    "privacy": "隐私政策",
+    "risks": "风险提示",
+    "allProjects": "所有项目"
   },
   "auth": {
     "googleSignOutFirst": "Sign out of your current account first.",

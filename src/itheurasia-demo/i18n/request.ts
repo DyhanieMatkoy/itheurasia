@@ -8,8 +8,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
     ? requested
     : routing.defaultLocale;
 
-  return {
-    locale,
-    messages: (await import(`../messages/${locale}.json`)).default,
-  };
+  const messages = (await import(`../messages/${locale}.json`)).default;
+  const english = (await import("../messages/en.json")).default;
+  return { locale, messages: { ...messages, attachments: messages.attachments ?? english.attachments } };
 });

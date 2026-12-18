@@ -53,7 +53,7 @@ export function IndustryProvider({children}: {children: ReactNode}) {
 
 export function useIndustries() {
   const state = useContext(Context);
-  const locale = useLocale() as IndustryLocale;
+  const locale = useLocale();
   const t = useTranslations("industries");
   const find = (id: string) => state.industries.find(industry => industry.id === id);
   return {
@@ -61,7 +61,7 @@ export function useIndustries() {
     activeIndustries: state.industries.filter(industry => !industry.archived),
     industryLabel: (id: string) => {
       const item = find(id);
-      return item?.names[locale] || item?.names.ru || (t.has(id) ? t(id) : id);
+      return item?.names[locale as IndustryLocale] || (t.has(id) ? t(id) : item?.names.en || item?.names.ru || id);
     },
     industryColor: (id: string) => find(id)?.color ?? "#888888",
     industryIcon: (id: string) => find(id)?.icon ?? "FolderKanban",

@@ -36,7 +36,7 @@ export interface Project {
   country: string;
   stage: ProjectStage;
   status: ProjectStatus;
-  shortDesc: Record<Locale, string>;
+  shortDesc: Record<Locale, string> & Partial<Record<"hi" | "tk" | "ar", string>>;
   longDesc: Record<Locale, string>;
   pitchDeckUrl: string;
   founderId: string;

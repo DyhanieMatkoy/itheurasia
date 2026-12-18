@@ -1,4 +1,5 @@
 "use client";
+import { Attachments } from "@/components/attachments";
 
 import { useIndustries } from "@/lib/industries";
 import { useState } from "react";
@@ -87,6 +88,7 @@ export default function ModerationPage() {
                   <summary className="cursor-pointer text-sm text-mint">{t("workflow.reviewDetails")}</summary>
                   <p className="my-2 whitespace-pre-wrap text-sm text-fg-muted">{p.longDesc.en}</p>
                   {p.pitchDeckUrl && /^https:\/\//.test(p.pitchDeckUrl) && <a className="text-sm text-mint underline" href={p.pitchDeckUrl} target="_blank" rel="noreferrer">{t("founder.wizard.pitchDeck")}</a>}
+                  <Attachments projectId={p.id} readOnly />
                   <p className="mt-2 text-sm">{t("common.target")} {formatMoney(p.targetAmount)} · {t("common.minTicket")} {formatMoney(p.minTicket)} · {p.equityOffered}%</p>
                 </details>
                 {selected ? (

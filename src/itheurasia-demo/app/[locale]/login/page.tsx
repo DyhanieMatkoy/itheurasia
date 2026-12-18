@@ -30,6 +30,16 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  function afterLogin(role: Role) {
+    const params = new URLSearchParams(window.location.search);
+    if (role === "investor" && params.get("catalog") === "1") {
+      const industry = params.get("industry");
+      router.replace({ pathname: "/app/investor/catalog", query: industry ? { industry } : {} });
+      return;
+    }
+    router.push(`/app/${role}`);
+  }
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (busy) return;
@@ -38,7 +48,7 @@ export default function LoginPage() {
     try {
       const r = await loginEmail(email, password);
       if (!r.ok) setError(r.error);
-      else router.push(`/app/${r.role}`);
+      else afterLogin(r.role);
     } finally {
       setBusy(false);
     }
@@ -46,7 +56,7 @@ export default function LoginPage() {
 
   async function demoLogin(role: Role) {
     if (busy) return; setBusy(true); setError(null);
-    try { const result = await loginAs(role); if (result.ok) router.push(`/app/${result.role}`); else setError(result.error); }
+    try { const result = await loginAs(role); if (result.ok) afterLogin(result.role); else setError(result.error); }
     finally { setBusy(false); }
   }
 

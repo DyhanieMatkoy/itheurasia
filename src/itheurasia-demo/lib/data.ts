@@ -96,6 +96,9 @@ export const PROJECTS: Project[] = [
     stage: "seed",
     status: "active",
     shortDesc: {
+      hi: "रेशम मार्ग पर फ़िल्म निर्माण की सभी सुविधाओं वाला स्टूडियो",
+      tk: "Beýik Ýüpek ýolunda film düşürmek üçin doly hyzmatly kinostudiýa",
+      ar: "استوديو متكامل لإنتاج الأفلام على طريق الحرير",
       ru: "Киностудия полного цикла для съёмок фильмов на Великом шёлковом пути",
       en: "Full-cycle film studio for shooting movies along the Great Silk Road",
       kk: "Ұлы жібек жолы бойындағы фильмдерді түсіруге арналған толық циклді киностудия",
@@ -142,6 +145,9 @@ export const PROJECTS: Project[] = [
     stage: "seriesA",
     status: "active",
     shortDesc: {
+      hi: "यूरेशियाई आर्थिक संघ और एशिया के बीच थोक व्यापार का मंच",
+      tk: "Ýewraziýa ykdysady bileleşigi bilen Aziýanyň arasyndaky lomaý söwda platformasy",
+      ar: "منصة لتجارة الجملة بين الاتحاد الاقتصادي الأوراسي وآسيا",
       ru: "B2B-маркетплейс для оптовых поставок между странами ЕАЭС и Азии",
       en: "B2B marketplace for wholesale supplies between EAEU and Asia",
       kk: "ЕАЭО мен Азия арасындағы көтерме сауда маркетплейсы",
@@ -186,6 +192,9 @@ export const PROJECTS: Project[] = [
     stage: "seriesB",
     status: "active",
     shortDesc: {
+      hi: "अस्ताना में 4,500 अपार्टमेंट वाले आवासीय क्षेत्र का विकास",
+      tk: "Astanada 4 500 öýli ýaşaýyş etrabynyň gurluşygy",
+      ar: "تطوير حي سكني يضم 4500 شقة في أستانا",
       ru: "Девелопмент жилого района на 4 500 квартир в Астане",
       en: "Development of a residential district of 4 500 apartments in Astana",
       kk: "Астанадағы 4 500 пәтерден тұратын тұрғын ауданды дамыту",

@@ -1,4 +1,5 @@
 "use client";
+import { Attachments } from "@/components/attachments";
 import { useIndustries } from "@/lib/industries";
 import { useTranslations, useLocale } from "next-intl";
 import { useParams } from "next/navigation";
@@ -109,7 +110,7 @@ export default function FounderProjectEdit() {
   }
 
   if (entry.revision > 0 || entry.reviews.length > 0 || canEdit(project.status)) {
-    return <div className="space-y-5"><ProjectWorkflow entry={entry} /><ProjectWorkPlan projectId={project.id} published={project.status === "active"} /></div>;
+    return <div className="space-y-5"><ProjectWorkflow entry={entry} /><ProjectWorkPlan projectId={project.id} published={project.status === "active"} /><Attachments projectId={project.id} readOnly /></div>;
   }
 
   const tabs = [
@@ -157,7 +158,7 @@ export default function FounderProjectEdit() {
         </div>
       </div>
 
-      <ProjectWorkPlan projectId={project.id} published={project.status === "active"} />
+      <ProjectWorkPlan projectId={project.id} published={project.status === "active"} /><Attachments projectId={project.id} readOnly />
       <Tabs tabs={tabs} active={tab} onChange={setTab} />
 
       {tab === "overview" && (

@@ -91,7 +91,7 @@ export function DashboardShell({
     ],
   };
 
-  const items = [...navItems[role], {href:"/app/works", label:t("workCatalog.title"), icon:FolderKanban}];
+  const items = [...navItems[role], ...(role !== "admin" ? [{href:`/app/${role}/company`, label:"Карточка компании", icon:User}] : []), {href:"/app/works", label:t("workCatalog.title"), icon:FolderKanban}];
 
   const roleAccent: Record<Role, string> = {
     investor: "text-mint",
@@ -121,8 +121,8 @@ export function DashboardShell({
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed lg:sticky top-0 z-50 lg:z-auto h-screen w-64 shrink-0 border-r border-white/[0.06] bg-bg/80 backdrop-blur-xl flex flex-col transition-transform duration-300",
-          sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+          "fixed lg:sticky top-0 z-50 lg:z-auto h-screen w-64 shrink-0 border-e border-white/[0.06] bg-bg/80 backdrop-blur-xl flex flex-col transition-transform duration-300",
+          sidebarOpen ? "translate-x-0" : "max-lg:ltr:-translate-x-full max-lg:rtl:translate-x-full"
         )}
       >
         <div className="h-16 px-5 flex items-center justify-between border-b border-white/[0.06]">
@@ -228,7 +228,7 @@ export function DashboardShell({
               {menuOpen && (
                 <div
                   id="profile-menu"
-                  className="absolute right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-xl glass-strong p-1.5 z-50 animate-fade-in"
+                  className="absolute end-0 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-xl glass-strong p-1.5 z-50 animate-fade-in"
                 >
                   <div className="px-3 py-2.5 border-b border-white/[0.06] mb-1">
                     <div className="text-sm font-medium">{user?.name}</div>

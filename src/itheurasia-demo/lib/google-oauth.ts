@@ -32,7 +32,7 @@ export function flowCookie(value: string, seconds: number) {
 export function startGoogle(request: Request, intent: string, role: string, locale: string) {
   const config = googleConfig();
   if (!["login", "register", "link"].includes(intent) || !["investor", "founder"].includes(role) ||
-      !["ru", "en", "kk", "zh", "uz", "tg", "hy", "be"].includes(locale)) throw Error("googleFailed");
+      !["ru", "en", "kk", "zh", "uz", "tg", "hy", "be", "hi", "tk", "ar"].includes(locale)) throw Error("googleFailed");
   const user = sessionUser(request);
   if (intent === "link" && (!user || user.role === "admin" || DEMO_USERS.some(u => u.id === user.id))) throw Error("googleLinkRequired");
   // Avoid silently replacing an authenticated account with another account.

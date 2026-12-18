@@ -32,7 +32,7 @@ function db() {
   const connection = new DatabaseSync(path);
   connection.exec("PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000");
   const migration = connection.prepare("SELECT version_num FROM project_catalog_version").get();
-  if (migration?.version_num !== "0002_application_schema") { connection.close(); throw new Error("Run project catalogue Alembic migrations"); }
+  if (!["0002_application_schema", "0003_company_profiles", "0004_attachments"].includes(String(migration?.version_num))) { connection.close(); throw new Error("Run project catalogue Alembic migrations"); }
   if (mailEnabled()) {
     connection.exec(`BEGIN IMMEDIATE;
       DELETE FROM demo_sessions WHERE user_id IN (SELECT id FROM demo_users WHERE role='admin')

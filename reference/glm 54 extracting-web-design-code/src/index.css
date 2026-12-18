@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --color-navy: #1b2230;
+  --color-navy-2: #242c3b;
+  --color-brand: #2f5fd8;
+  --color-brand-dark: #2447b8;
+  --color-brand-light: #e9effd;
+  --color-ink: #1f2430;
+  --color-muted: #6b7280;
+  --color-line: #e3e6eb;
+  --color-surface: #f6f7f9;
+  --color-star: #f5a623;
+
+  --font-sans: "Inter", "Segoe UI", "Helvetica Neue", Arial, "PingFang SC",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.08);
+  --shadow-float: 0 14px 34px rgba(16, 24, 40, 0.18);
+
+  --animate-fade-up: fade-up 0.45s ease-out both;
+  --animate-toast: toast-in 0.25s ease-out both;
+  --animate-overlay: overlay-in 0.2s ease-out both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translate(-50%, 12px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+  @keyframes overlay-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c9ced6 transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: #c9ced6; border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Trade-route dash animation on the hero map */
+.route-dash {
+  stroke-dasharray: 5 8;
+  animation: route-dash 2.4s linear infinite;
+}
+@keyframes route-dash {
+  to { stroke-dashoffset: -52; }
+}
+
+/* Drawer slide-in */
+.drawer-panel {
+  animation: drawer-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes drawer-in {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* Dialog pop */
+.dialog-panel {
+  animation: dialog-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes dialog-in {
+  from { transform: translateY(14px) scale(0.98); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .route-dash, .drawer-panel, .dialog-panel { animation: none !important; }
+}

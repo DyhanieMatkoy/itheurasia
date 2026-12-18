@@ -1,0 +1,44 @@
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #041223ed, #041223aa 45%, #04122328 90%);
+}
+
+:global([dir="rtl"]) .background::after {
+  transform: scaleX(-1);
+}
+
+@media (max-width: 760px) {
+  .background::after {
+    background: linear-gradient(90deg, #041223dc, #04122388);
+  }
+}
+
+/* The first photo stays underneath the other three during each 36s loop. */
+.background img:not(:first-child) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .background img:nth-child(2) { animation: slide 36s 9s infinite; }
+  .background img:nth-child(3) { animation: slide 36s 18s infinite; }
+  .background img:nth-child(4) { animation: lastSlide 36s 27s infinite; }
+}
+
+@keyframes slide {
+  0%, 31%, 100% { opacity: 0; }
+  4%, 30% { opacity: 1; }
+}
+
+@keyframes lastSlide {
+  0%, 29%, 100% { opacity: 0; }
+  4%, 25% { opacity: 1; }
+}

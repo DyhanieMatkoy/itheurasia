@@ -1,5 +1,9 @@
 # ITHEurasia
 
+[Вики проекта](wiki/README.md) · [Слова заказчика](wiki/source.md) · [Вопросы для согласования](wiki/decisions.md)
+
+[Продажа участка: сквозной сценарий](wiki/land-sale-scenario.md) · [Офлайн-вопросы Давиду](wiki/david-offline-2026-12-18.md) · [Roadmap](outputs/ITHEurasia-land-sale-roadmap.md) — актуализация от 18 декабря. Локально добавлены реальные вложения в профиль покупателя и документы проекта (Alembic `0004_attachments` в общей SQLite), исправлен импорт смет. Сборка и проверки API/HTTP прошли, включая сохранение файла после перезапуска; изменения этой итерации ещё не опубликованы. Подробности — в [аудите вложений](outputs/ITHEurasia-attachments-audit-2026-12-18.md).
+
 ## Google OAuth — локальная интеграция
 
 В `src/itheurasia-demo` реализован серверный Google OAuth для регистрации, входа и явного связывания существующего аккаунта. До настройки Google Web application client он отключён. Точные redirect URI, переменные окружения, правила связывания и порядок проверки описаны в [GOOGLE-OAUTH.md](src/itheurasia-demo/GOOGLE-OAUTH.md). Изменения ещё не опубликованы; пилот не менялся.

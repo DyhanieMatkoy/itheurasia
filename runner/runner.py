@@ -13,6 +13,8 @@ from tkinter import ttk
 from urllib.request import urlopen
 import webbrowser
 
+from docker_tab import DockerTab
+
 ROOT = Path(__file__).resolve().parents[1]
 NODE = ROOT / "src/local-runtime/node_modules/node/bin/node.exe"
 HOST = "kassir@192.168.0.39"
@@ -49,8 +51,13 @@ class RunnerApp:
         self.processes = {}
         self.events = queue.Queue()
         self.states = {}
-        frame = ttk.Frame(self.root, padding=12)
-        frame.pack(fill="both", expand=True)
+        tabs = ttk.Notebook(self.root)
+        tabs.pack(fill="both", expand=True)
+        frame = ttk.Frame(tabs, padding=12)
+        tabs.add(frame, text="Сервисы и публикация")
+        docker = DockerTab(tabs, HOST)
+        tabs.add(docker, text="Контейнеры · abis")
+        tabs.bind("<<NotebookTabChanged>>", lambda _: docker.load() if tabs.select() == str(docker) else None)
         ttk.Label(frame, text="Локальные сервисы", font=("Segoe UI", 13, "bold")).pack(anchor="w")
         for name, (_, _, url) in COMMANDS.items():
             row = ttk.Frame(frame)
@@ -75,9 +82,10 @@ class RunnerApp:
             ttk.Button(actions, text=label, command=lambda args=args: self.job("Сборка", [str(NODE), str(ROOT / "src/tui-cmd/main.mjs"), *args], ROOT)).pack(side="left", padx=2)
         remote = ttk.Frame(frame)
         remote.pack(fill="x")
-        ttk.Button(remote, text="Статус контейнеров", command=lambda: self.remote("status")).pack(side="left", padx=2)
+        ttk.Button(remote, text="Статус контейнеров", command=lambda: tabs.select(docker)).pack(side="left", padx=2)
         ttk.Button(remote, text="Опубликовать карту архитектуры", command=lambda: self.remote("deploy-dashboard")).pack(side="left", padx=2)
         ttk.Button(remote, text="Открыть карту сервера", command=lambda: webbrowser.open("http://192.168.0.39:3480/")).pack(side="left", padx=2)
+        ttk.Button(remote, text="Открыть ITHEurasia", command=lambda: webbrowser.open("https://abitek.su:18443/itheurasia")).pack(side="left", padx=2)
         ttk.Label(frame, text="Журнал").pack(anchor="w", pady=(12, 3))
         self.log = tk.Text(frame, wrap="word", height=18)
         self.log.pack(fill="both", expand=True)

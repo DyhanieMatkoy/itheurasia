@@ -31,6 +31,9 @@ export function formatDate(iso: string, locale: string = "ru") {
     en: "en-US",
     kk: "kk-KZ",
     zh: "zh-CN",
+    hi: "hi-IN",
+    tk: "tk-TM",
+    ar: "ar",
   };
   return d.toLocaleDateString(locMap[locale] || "ru-RU", {
     day: "2-digit",
@@ -41,8 +44,5 @@ export function formatDate(iso: string, locale: string = "ru") {
 
 /** Resolve localized content and fall back to English for an unknown locale. */
 export function localizedText(value: Record<Locale, string>, locale: string) {
-  switch (locale) {
-    case "ru": case "en": case "kk": case "zh": return value[locale] ?? value.en;
-    default: return value.en;
-  }
+  return Object.hasOwn(value, locale) ? value[locale as Locale] ?? value.en : value.en;
 }

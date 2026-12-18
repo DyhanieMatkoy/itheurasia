@@ -1,4 +1,5 @@
 {
+  "attachments": {"choose": "Choose a PDF, JPG or PNG file (up to 10 MiB)", "listError": "Could not load the file list.", "uploadError": "Could not save the file. Check its format and size.", "deleteError": "Could not delete the file.", "retry": "Retry list", "loading": "Loading files…", "empty": "No files yet.", "delete": "Delete", "status": "Verification status is unknown", "notice": "Saving files does not mean verification has been completed.", "documents": "Back to documents", "saveFirst": "Save the draft first to attach documents.", "demoFields": "These fields are a demonstration and are not saved."},
   "workflow": {
     "submitted": "“{name}” was submitted for moderation.",
     "openProject": "Open project",
@@ -67,17 +68,9 @@
     "banking": "Escrow services, letters of credit, bank guarantees, settlement services, currency control"
   },
   "landing": {
-    "heroBadge": "Eurasia investment platform",
-    "heroTitle": "Invest in the future of Eurasia",
-    "heroSubtitle": "The project marketplace of the International Trade House \"Eurasia\" connects investors with founders across nine key industries: culture, trade, construction, education, international relations, IT, journalism, tourism, and banking support.",
+    "heroTitle": "Invest in the future with Eurasia International Trade House",
     "ctaInvestor": "Become an investor",
     "ctaFounder": "List a project",
-    "statsProjects": "Active projects",
-    "statsInvestors": "Investors",
-    "statsCapital": "Capital deployed",
-    "statsCountries": "Participating countries",
-    "industriesTitle": "Nine industries — one platform",
-    "industriesSubtitle": "From film to IT — pick projects in domains you know",
     "howTitle": "How it works",
     "step1Title": "Register and KYC",
     "step1Desc": "Sign in with Google or email, verify your identity",
@@ -90,7 +83,11 @@
     "footerAbout": "About",
     "footerLegal": "Documents",
     "footerContact": "Contacts",
-    "footerRights": "All rights reserved"
+    "footerRights": "All rights reserved",
+    "terms": "Terms of service",
+    "privacy": "Privacy policy",
+    "risks": "Risk disclosure",
+    "allProjects": "All projects"
   },
   "auth": {
     "googleSignOutFirst": "Sign out of your current account first.",
