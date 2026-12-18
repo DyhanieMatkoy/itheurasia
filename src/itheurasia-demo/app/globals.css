@@ -203,3 +203,25 @@ html[data-theme]:not([data-theme="original"]) :focus-visible { outline:2px solid
 .profile-setting { display:grid; gap:5px; color:var(--color-fg-muted); font-size:12px; font-weight:600; }
 .profile-setting select { width:100%; min-width:0; min-height:36px; padding:5px 8px; border:1px solid var(--color-border-strong); border-radius:6px; background:var(--color-bg-2); color:var(--color-fg); font:inherit; font-size:13px; }
 .profile-setting select:focus-visible { outline:2px solid var(--color-mint); outline-offset:2px; }
+
+/* Eurasia: the reference palette applies to public and signed-in screens. */
+html[data-theme="eurasia"] {
+  color-scheme: light;
+  --color-bg:#f4f6f8; --color-bg-2:#ffffff; --color-surface:#ffffff; --color-surface-2:#edf1f5;
+  --color-border:#dce2e8; --color-border-strong:#aab8c5; --color-fg:#202b3b; --color-fg-muted:#536477; --color-fg-dim:#617183;
+  --color-mint:#ad4b16; --color-mint-2:#8f3a0c; --color-indigo:#ad4b16; --color-indigo-2:#8f3a0c;
+  --color-amber:#805000; --color-amber-2:#704300; --color-rose:#a52c4e; --color-cyan:#00687b;
+  --color-ind-culture:#a52c4e; --color-ind-trade:#805000; --color-ind-construction:#4356a3; --color-ind-education:#176c65;
+  --color-ind-intl:#00687b; --color-ind-it:#6b3d9b; --color-ind-journalism:#9c4a18; --color-ind-tourism:#006b5b; --color-ind-banking:#4356a3;
+}
+html[data-theme="eurasia"] [class*="bg-white/"] { background-color:var(--color-surface-2); }
+html[data-theme="eurasia"] [class*="border-white/"] { border-color:var(--color-border); }
+html[data-theme="eurasia"] [class*="text-white/"] { color:var(--color-fg-dim); }
+.eurasia-home { display:none; }
+html[data-theme="eurasia"] .eurasia-home { display:block; }
+html[data-theme="eurasia"] .standard-home { display:none; }
+html[data-theme="eurasia"] .eurasia-home section.bg-gradient-to-r { background-image:linear-gradient(112deg,#171c26,#343d4a,#aab2bd); background-color:#171c26; }
+
+html[data-theme="eurasia"] .eurasia-hero-secondary { color:#fff; border-color:rgba(255,255,255,.7); background:rgba(23,28,38,.3); }
+html[data-theme="eurasia"] .eurasia-hero-secondary:hover { background:rgba(23,28,38,.65); }
+html[data-theme="eurasia"] .eurasia-footer { color:#fff; }

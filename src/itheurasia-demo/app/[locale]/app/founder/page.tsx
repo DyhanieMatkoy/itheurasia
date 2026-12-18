@@ -76,7 +76,7 @@ export default function FounderProjects() {
   if (store.error) return <p role="alert">{t("projectStore.error")}</p>;
   return (
     <div className="space-y-5 animate-fade-in">
-      <div className="flex items-end justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold font-[family-name:var(--font-display)]">
             {t("founder.projects.title")}
@@ -120,20 +120,20 @@ export default function FounderProjects() {
       {error && <p role="alert" className="text-rose">{error}</p>}
       {myProjects.length > 0 && filtered.length === 0 && <p role="status">{t("projectListActions.noResults")}</p>}
       {/* Project cards */}
-      <div className="grid md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 gap-4">
         {filtered.map(({project: p, revision}) => (
           <div key={p.id}>
           <Link href={`/app/founder/projects/${p.id}`}>
             <Card hover className="overflow-hidden h-full">
-              <div className="flex">
-                <div className="w-32 h-32 shrink-0 relative bg-white/[0.04]">
+              <div className="flex flex-col sm:flex-row">
+                <div className="w-full sm:w-32 h-24 sm:h-32 shrink-0 relative bg-white/[0.04]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {p.cover ? <img src={p.cover} alt="" className="w-full h-full object-cover opacity-50" /> :
                     <IndustryIcon industry={p.industry} className="absolute left-5 top-6 text-fg-muted" size={30} />}
                   <div className="absolute inset-0 bg-gradient-to-r from-bg to-transparent" />
                 </div>
                 <div className="flex-1 p-4 min-w-0">
-                  <div className="flex items-start justify-between gap-2 mb-2">
+                  <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
                     <Badge tone={p.industry as any}>
                       <IndustryIcon industry={p.industry} size={10} />
                       {industryLabel(p.industry)}

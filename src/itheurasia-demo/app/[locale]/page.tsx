@@ -1,5 +1,6 @@
 "use client";
 
+import DesignPreview from "./design-preview/page";
 import { ArrowRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -19,7 +20,9 @@ export default function LandingPage() {
   const featuredProjects = PROJECTS.filter((p) => p.status === "active").slice(0, 3);
 
   return (
-    <PublicLayout>
+    <>
+    <div className="eurasia-home"><DesignPreview /></div>
+    <div className="standard-home"><PublicLayout>
       <section className="relative isolate overflow-hidden bg-[#09172a] text-white">
         <PhotoCarousel />
         <div className="max-w-7xl mx-auto px-6 py-10 sm:py-14 lg:py-16">
@@ -97,6 +100,7 @@ export default function LandingPage() {
           ))}
         </div>
       </section>
-    </PublicLayout>
+    </PublicLayout></div>
+    </>
   );
 }

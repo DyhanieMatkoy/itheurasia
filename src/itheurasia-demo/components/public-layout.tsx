@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 
 export function PublicLayout({ children }: { children: React.ReactNode }) {
@@ -45,6 +46,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
           </nav>
 
           <div className="flex items-center gap-1 sm:gap-2">
+            <ThemeSwitcher />
             <LanguageSwitcher compact />
             {user ? (
               <Link href={`/app/${user.role}`}>

@@ -89,7 +89,7 @@ export default function InvestorPortfolio() {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="flex items-end justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold font-[family-name:var(--font-display)]">
             {t("investor.portfolio.title")}
@@ -127,7 +127,7 @@ export default function InvestorPortfolio() {
         ))}
       </div>
 
-      <div className="grid lg:grid-cols-[1.4fr_1fr] gap-4">
+      <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-4">
         {/* By industry pie */}
         <Card className="p-5">
           <div className="flex items-center justify-between mb-4">
@@ -169,7 +169,7 @@ export default function InvestorPortfolio() {
               </RPie>
             </ResponsiveContainer>
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-2">
+          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
             {byIndustry.map((b) => (
               <div key={b.name} className="flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2">

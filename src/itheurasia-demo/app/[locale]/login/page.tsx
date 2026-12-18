@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/input";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { DEMO_USERS } from "@/lib/data";
 import { Role } from "@/lib/types";
@@ -69,9 +70,9 @@ export default function LoginPage() {
 
   return (
     <AuthShell>
-      <div className="grid lg:grid-cols-[1fr_1fr] gap-6">
+      <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6">
         {/* Left: Google + email form */}
-        <Card className="p-6">
+        <Card className="min-w-0 p-4 sm:p-6">
           <h1 className="text-2xl font-bold mb-1.5 font-[family-name:var(--font-display)]">
             {t("auth.loginTitle")}
           </h1>
@@ -130,7 +131,7 @@ export default function LoginPage() {
         </Card>
 
         {/* Right: demo accounts */}
-        <Card className="p-6">
+        <Card className="min-w-0 p-4 sm:p-6">
           <div className="text-sm font-medium text-fg-muted mb-1">
             {t("auth.demoAccounts")}
           </div>
@@ -183,14 +184,15 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
   const t = useTranslations();
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="px-6 h-16 flex items-center justify-between border-b border-white/[0.06]">
+      <header className="px-4 sm:px-6 min-h-16 py-2 flex flex-wrap gap-2 items-center justify-between border-b border-white/[0.06]">
         <Link href="/" className="flex items-center gap-2.5">
           <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-mint to-indigo flex items-center justify-center text-[#0a0f1f] font-bold text-lg">
             Э
           </div>
-          <div className="text-sm font-semibold">{t("brand.name")}</div>
+          <div className="hidden sm:block text-sm font-semibold">{t("brand.name")}</div>
         </Link>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <ThemeSwitcher />
           <LanguageSwitcher compact />
           <Link href="/" className="text-xs text-fg-muted hover:text-fg flex items-center gap-1">
             <ChevronLeft size={14} /> {t("nav.home")}

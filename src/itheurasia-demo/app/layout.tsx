@@ -37,7 +37,7 @@ export default function RootLayout({
       className={`${inter.variable} ${manrope.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg text-fg">
-        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem("itheurasia-demo-theme");if(["original","aqua-light","aqua-dark","spruce"].indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}})()` }} />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem("itheurasia-demo-theme");if(["original","aqua-light","aqua-dark","spruce","eurasia"].indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}})()` }} />
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

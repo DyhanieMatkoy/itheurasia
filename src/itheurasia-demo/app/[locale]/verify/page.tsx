@@ -88,7 +88,7 @@ export default function VerifyPage() {
 
   return (
     <AuthShell>
-      <Card className="p-8 max-w-md mx-auto text-center">
+      <Card className="p-4 sm:p-8 max-w-md mx-auto text-center">
         <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-mint/20 to-indigo/20 flex items-center justify-center mx-auto mb-5">
           <Mail className="text-mint" size={24} />
         </div>
@@ -96,7 +96,7 @@ export default function VerifyPage() {
         <h1 className="text-2xl font-bold mb-1.5 font-[family-name:var(--font-display)]">
           {t("auth.verifyTitle")}
         </h1>
-        <p className="text-sm text-fg-muted mb-6">
+        <p className="text-sm text-fg-muted mb-6 [overflow-wrap:anywhere]">
           {t(emailVerification ? "auth.emailVerifyMessage" : "auth.demoVerifyMessage", {email})}
         </p>
 
@@ -111,7 +111,7 @@ export default function VerifyPage() {
           </div>
         ) : (
           <form method="post" onSubmit={submit} className="space-y-5">
-            <div className="flex gap-2 justify-center" onPaste={onPaste}>
+            <div className="flex gap-1 sm:gap-2 justify-center" onPaste={onPaste}>
               {digits.map((d, i) => (
                 <input
                   key={i}
@@ -122,7 +122,7 @@ export default function VerifyPage() {
                   value={d}
                   onChange={(e) => setDigit(i, e.target.value)}
                   onKeyDown={(e) => onKeyDown(i, e)}
-                  className="h-14 w-12 rounded-xl bg-white/[0.04] border border-white/10 text-center text-2xl font-mono text-fg outline-none focus:border-mint/40 focus:bg-white/[0.06] focus:ring-2 focus:ring-mint/15 transition-all"
+                  className="h-14 w-full min-w-0 max-w-12 rounded-xl bg-white/[0.04] border border-white/10 text-center text-2xl font-mono text-fg outline-none focus:border-mint/40 focus:bg-white/[0.06] focus:ring-2 focus:ring-mint/15 transition-all"
                 />
               ))}
             </div>
